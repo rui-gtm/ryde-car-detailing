@@ -68,5 +68,5 @@ export const listText = (items: readonly string[]) =>
 // which is why the two disagreed. Last checked against Google: 2026-10-26.
 export const GOOGLE_REVIEWS = {
   rating: 4.9,
-  count: 59,
+  count: 70,
 } as const;
