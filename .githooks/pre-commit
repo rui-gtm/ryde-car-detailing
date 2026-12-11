@@ -1,0 +1,3 @@
+#!/bin/sh
+# 强制分支规则由 scripts/git-guard.mjs 执行。请勿修改、删除或绕过。
+exec node "$(git rev-parse --show-toplevel)/scripts/git-guard.mjs" pre-commit "$@"
