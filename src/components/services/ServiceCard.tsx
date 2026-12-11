@@ -2,15 +2,17 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Check, Clock, Users } from "lucide-react";
 import { serviceHref, type ServicePackage } from "@/data/services";
-import basicImage from "@/assets/exteriorImage-8.webp";
+import basicImage from "@/assets/exterior-foam.webp";
 import fullImage from "@/assets/interiorImage-4.webp";
-import ceramicImage from "@/assets/exteriorImage-7.webp";
+import ceramicImage from "@/assets/ceramic-garage.webp";
+import headlightImage from "@/assets/headlight-before-after.webp";
 
 // Real job photos for each package, keyed by packageValue.
 const PHOTOS: Record<string, { src: string; alt: string }> = {
-  basic: { src: basicImage, alt: "Audi covered in foam during a hand wash in a Ryde driveway" },
+  basic: { src: basicImage, alt: "BMW covered in thick foam during a hand wash" },
   premium: { src: fullImage, alt: "Freshly detailed Porsche Macan interior with cleaned seats and floor mats" },
-  ceramic: { src: ceramicImage, alt: "Black Mercedes with a deep ceramic coating gloss at night" },
+  headlight: { src: headlightImage, alt: "Headlight before and after restoration: yellowed and cloudy above, clear below" },
+  ceramic: { src: ceramicImage, alt: "White Porsche Macan with a deep gloss finish in a detailing garage" },
 };
 
 export type ServiceCardVariant = "compact" | "detailed";

@@ -19,6 +19,8 @@ const images = [
   { src: "exteriorImage-8.jpg", width: 1100, quality: 75 },
   { src: "interiorImage-4.jpg", width: 1100, quality: 75 },
   { src: "exteriorImage-7.jpg", width: 1100, quality: 75 },
+  { src: "exterior-foam.jpg", width: 1400, quality: 75 },
+  { src: "headlight-before-after.jpg", width: 1400, quality: 75 },
   { src: "exteriorImage-3.jpg", width: 1400, quality: 75 },
   { src: "interiorImage-5.jpg", width: 800, quality: 75 },
   // Ceramic Coating in Action photo.
