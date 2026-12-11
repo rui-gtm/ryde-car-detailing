@@ -5,20 +5,55 @@
 //
 // NOTE: customers supply water and power (see Terms §5) — keep every answer
 // here consistent with that.
+//
+// Prices, durations, zones and fees are built from src/data/services.ts and
+// src/data/business.ts, so changing a price there updates these answers too
+// (and the FAQPage JSON-LD and /llms.txt, which read this list).
+import { ALL_SERVICES } from "@/data/services";
+import { GREEN_ZONE_SUBURBS, RED_ZONE_EXAMPLES, RED_ZONE_OUTCALL_FEE, listText } from "@/data/business";
 
 export type Faq = {
   q: string;
   a: string;
 };
 
+const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
+const priceList = listText(ALL_SERVICES.map((s) => `${s.title} from $${s.price}`));
+const durationList = listText(ALL_SERVICES.map((s) => `${s.title} ${lowerFirst(s.duration)}`));
+
 export const FAQS: Faq[] = [
   {
     q: "What areas do you service?",
     a: "We’re based in Ryde and service Ryde and surrounding Sydney suburbs. Travel fees may apply for locations outside our standard service area. Please ensure power and water are accessible at your dedicated location.",
   },
+  // Added 2026-12-11: the questions customers ask most (and ask AI assistants), answered from the fact sheet.
+  {
+    q: "Do you come to my home or workplace?",
+    a: "Yes. We're a fully mobile service: the detailer comes to your home, apartment car park or workplace, so your car never has to move. There's no workshop to visit. All we need is access to the car, mains water, a power outlet and a safe place to work.",
+  },
+  {
+    q: "How much does a car detail cost?",
+    a: `Our starting prices are ${priceList}. The final price depends on the vehicle's size and condition, and any extra charge is agreed with you before work starts. A $${RED_ZONE_OUTCALL_FEE} outcall fee applies in the Red Zone.`,
+  },
+  {
+    q: "Is there a travel or outcall fee?",
+    a: `There's no outcall fee in our Green Zone: ${listText(GREEN_ZONE_SUBURBS)}. In the Red Zone, for example ${listText(RED_ZONE_EXAMPLES)}, a $${RED_ZONE_OUTCALL_FEE} outcall fee applies. We don't take bookings outside the Red Zone. The service area map shows which zone your suburb is in.`,
+  },
+  {
+    q: "How long does a detail take?",
+    a: `It depends on the service: ${durationList}. Heavily soiled cars and added extras can take longer, and we'll tell you if we expect that when we confirm your booking.`,
+  },
   {
     q: "How do I book a detail?",
     a: "Simply fill out our booking form or contact our mobile number with your vehicle make/model, suburb, the service you’re interested in and a few photos of the car. We’ll confirm availability, provide a quote and organise a suitable time to come to you.",
+  },
+  {
+    q: "Do I need to supply water and power?",
+    a: "Yes. Please make sure we can reach a standard mains water supply and a 240V power outlet close to the car. If that isn't possible at your location, contact us before booking. If water, power or access isn't available on the day and nothing was arranged beforehand, we may be unable to do the job and a $100 call-out fee can apply (see our Terms, section 5).",
+  },
+  {
+    q: "How do I pay?",
+    a: "Payment is due when the job is finished, by cash or bank transfer. We can't accept credit or debit cards at the moment.",
   },
   {
     q: "Do I need to be home while you work?",
@@ -27,6 +62,10 @@ export const FAQS: Faq[] = [
   {
     q: "Can I send photos before getting a quote?",
     a: "Yes, and we actually recommend it. Photos of the interior and exterior help us understand the vehicle's condition and provide a more accurate quote before your appointment. This is also a common approach among professional mobile detailers.",
+  },
+  {
+    q: "Can you remove pet hair?",
+    a: "Yes. Pet Hair Removal is available as an extra, quoted to suit the vehicle. Let us know about pets when you book (photos help), because heavy pet hair takes extra time. Any extra charge is agreed with you before we start.",
   },
   {
     q: "What happens if it rains on the day?",

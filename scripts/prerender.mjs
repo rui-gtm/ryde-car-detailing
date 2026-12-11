@@ -36,7 +36,22 @@ if (typeof ssrModule.render !== "function") {
 }
 
 const indexHtmlPath = path.resolve(distDir, "index.html");
-const baseTemplate = await fs.readFile(indexHtmlPath, "utf8");
+
+// Preload the Latin Geist font (the site's main typeface). Without this the
+// browser only finds it after parsing the CSS, and the hero text repainting in
+// Geist ~1.5s later becomes the homepage's LCP on mobile. The file name is
+// hashed by Vite, so it's looked up in dist/assets at build time.
+const withFontPreload = async (html) => {
+  const font = (await fs.readdir(path.resolve(distDir, "assets"))).find((f) =>
+    /^geist-latin-wght-normal-.*\.woff2$/.test(f),
+  );
+  if (!font || html.includes(`/assets/${font}`)) return html;
+  const tag = `<link rel="preload" href="/assets/${font}" as="font" type="font/woff2" crossorigin />\n    `;
+  const at = html.indexOf('<link rel="stylesheet"');
+  return at === -1 ? html.replace("</head>", () => `${tag}</head>`) : html.slice(0, at) + tag + html.slice(at);
+};
+
+const baseTemplate = await withFontPreload(await fs.readFile(indexHtmlPath, "utf8"));
 
 // Route list (path/title/description) comes from src/lib/siteRoutes.ts via
 // the compiled SSR bundle — NOT hardcoded here — so adding a new suburb,
