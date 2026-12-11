@@ -1,0 +1,33 @@
+# 服务器端提醒：非仓库所有者直接推送 / 合并到 main、master、dev 时自动开 Issue 通知负责人。
+# 免费私有仓库无法用分支保护阻止推送，这里只能事后告警。
+name: Direct push alert
+
+on:
+  push:
+    branches: [main, master, dev]
+
+permissions:
+  issues: write
+
+jobs:
+  alert:
+    if: github.actor != github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ACTOR: ${{ github.actor }}
+          REF: ${{ github.ref_name }}
+          COMPARE: ${{ github.event.compare }}
+          OWNER: ${{ github.repository_owner }}
+          FORCED: ${{ github.event.forced }}
+        run: |
+          gh issue create --repo "$GITHUB_REPOSITORY" --assignee "$OWNER" \
+            --title "⚠️ $ACTOR 直接推送/合并到了 $REF" \
+            --body "推送者：@$ACTOR
+          分支：$REF
+          强制推送：$FORCED
+          改动：$COMPARE
+
+          按规则，非负责人只能推送 jared/YYYY-MM-DD 分支并开 PR。请检查这次改动。"
