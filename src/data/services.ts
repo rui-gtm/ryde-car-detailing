@@ -142,7 +142,6 @@ const raw: Omit<ServicePackage, "id">[] = [
       "Deep, mirror-like gloss",
       "Protects against UV and harsh chemicals",
       "Water beads up and rolls off the paint",
-      "10H hard coating for lasting durability",
       "Multiple year protection options",
     ],
     inclusionGroups: [
@@ -156,7 +155,6 @@ const raw: Omit<ServicePackage, "id">[] = [
           "Deep, mirror-like gloss",
           "Protects against UV and harsh chemicals",
           "Water beads up and rolls off the paint",
-          "10H hard coating for lasting durability",
           "Multiple year protection options",
         ],
       },

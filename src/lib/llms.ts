@@ -11,13 +11,13 @@ import {
   RED_ZONE_OUTCALL_FEE,
   listText,
 } from "@/data/business";
-import { SERVICES, serviceHref } from "@/data/services";
+import { ALL_SERVICES, serviceHref } from "@/data/services";
 import { EXTRA_SERVICES } from "@/data/extraServices";
 import { FAQS } from "@/data/faqs";
 import { GUIDES, guideHref } from "@/data/guides";
 
 export const buildLlmsTxt = () => {
-  const extras = EXTRA_SERVICES.map((e) => e.label).filter((label) => !SERVICES.some((s) => s.title === label));
+  const extras = EXTRA_SERVICES.map((e) => e.label).filter((label) => !ALL_SERVICES.some((s) => s.title === label));
 
   return [
     `# ${BUSINESS.name}`,
@@ -40,7 +40,7 @@ export const buildLlmsTxt = () => {
     "",
     "## Services",
     "",
-    ...SERVICES.map(
+    ...ALL_SERVICES.map(
       (s) => `- [${s.title}](${SITE_URL}${serviceHref(s.id)}): from $${s.price}, ${s.duration.toLowerCase()}. ${s.description}`,
     ),
     "",

@@ -22,7 +22,7 @@ const delay = (d: string) => ({ ["--d" as string]: d });
 const WHY_CHOOSE_US = [
   "We come to you — save time",
   "Premium products for a lasting finish",
-  "Fast, reliable, friendly detailers",
+  "Fast, reliable, friendly service",
   "Clear pricing with no surprises",
 ];
 

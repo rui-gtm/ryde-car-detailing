@@ -9,7 +9,8 @@ export type CeramicClip = {
   image?: string;
   /** An MP4 in public/videos/, e.g. "/videos/window-spray.mp4". Plays silently on a loop, like a GIF. */
   video?: string;
-  /** Optional still shown while the MP4 loads, e.g. "/videos/window-spray.jpg". */
+  /** Still shown until the MP4 starts, e.g. "/videos/window-spray.webp". Make one from the clip with:
+   *  ffmpeg -ss 1 -i public/videos/clip.mp4 -frames:v 1 -c:v libwebp -quality 72 public/videos/clip.webp */
   poster?: string;
 };
 
@@ -18,10 +19,12 @@ export const CERAMIC_CLIPS: CeramicClip[] = [
     caption: "Water beading and sheeting off a coated window",
     alt: "Water sprayed over the rear window and door of a white car, beading and running off",
     video: "/videos/mobileceramiccoatingnorthryde.mp4",
+    poster: "/videos/mobileceramiccoatingnorthryde.webp",
   },
   {
     caption: "Water running straight off a coated bonnet",
     alt: "Water running off the bonnet and headlight of a coated BMW",
     video: "/videos/mobileceramiccoatingbmwnorthryde.mp4",
+    poster: "/videos/mobileceramiccoatingbmwnorthryde.webp",
   },
 ];

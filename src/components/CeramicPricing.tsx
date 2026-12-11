@@ -30,8 +30,12 @@ const CeramicPricing = ({ service }: { service: ServicePackage }) => (
           <img
             src={garagePhoto}
             alt="White Porsche Macan with a deep gloss finish, reflecting the hexagon lights in a detailing garage"
-            loading="lazy"
+            width={1200}
+            height={1600}
+            // First thing on the page (there's no hero), so it's the LCP image: load it straight away.
+            loading="eager"
             decoding="async"
+            {...({ fetchpriority: "high" } as object)}
             className="aspect-[5/4] h-full w-full rounded-xl border border-border object-cover object-[50%_58%]"
           />
 
