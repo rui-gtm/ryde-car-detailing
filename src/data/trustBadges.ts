@@ -1,4 +1,4 @@
-import { Shield, Users, Leaf, ThumbsUp, type LucideIcon } from "lucide-react";
+import { Users, CalendarDays, ThumbsUp, type LucideIcon } from "lucide-react";
 
 // Single source for the "why trust us" points — previously defined
 // identically in both Testimonial.tsx and About.tsx. Now imported by
@@ -11,19 +11,15 @@ export type TrustBadge = {
 
 export const TRUST_BADGES: TrustBadge[] = [
   {
-    icon: Shield,
-    text: "Fully Insured",
-    description: "Complete peace of mind on every job, every time.",
-  },
-  {
     icon: Users,
     text: "Professional Detailer",
     description: "A trained, experienced detailer who takes pride in the work.",
   },
   {
-    icon: Leaf,
-    text: "Eco-Friendly Products",
-    description: "Effective cleaning that's kinder to your car and the environment.",
+    // Replaced "Eco-Friendly Products" (2026-12-11): no product list to back it up.
+    icon: CalendarDays,
+    text: "Open 7 Days",
+    description: "Book any day of the week, weekends included, at a time that suits you.",
   },
   {
     icon: ThumbsUp,

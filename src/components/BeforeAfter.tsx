@@ -143,11 +143,14 @@ const BeforeAfter = () => {
           width={PHOTO_WIDTH}
           height={PHOTO_HEIGHT}
           alt=""
+          // The whole section is below the fold: don't let it compete with the hero.
+          loading="lazy"
+          decoding="async"
           className="h-full w-full scale-110 object-cover opacity-40 blur-[60px] animate-fade-in"
         />
       </div>
 
-      <div className="relative mx-auto w-full max-w-[34rem]">
+      <div className="relative mx-auto w-full max-w-[44rem]">
         <div
           ref={box}
           onPointerDown={onDown}
@@ -164,6 +167,7 @@ const BeforeAfter = () => {
             height={PHOTO_HEIGHT}
             alt={`${pair.alt}, after`}
             draggable={false}
+            loading="lazy"
             decoding="async"
             className="absolute inset-0 h-full w-full object-cover"
           />
@@ -175,6 +179,7 @@ const BeforeAfter = () => {
             height={PHOTO_HEIGHT}
             alt={`${pair.alt}, before`}
             draggable={false}
+            loading="lazy"
             decoding="async"
             className="absolute inset-0 h-full w-full object-cover"
             style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}

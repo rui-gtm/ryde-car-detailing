@@ -15,6 +15,7 @@ import CTA from "@/components/CTA";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import { buildHomepageSchema } from "@/lib/schema";
+import { RESTORATION_SERVICES } from "@/data/services";
 
 const Index = () => {
   const location = useLocation();
@@ -45,6 +46,11 @@ const Index = () => {
             8. Ready.                                              Final call to action */}
         <Hero />
         <Services fade />
+        <Services
+          headless
+          sectionId="restoration"
+          services={RESTORATION_SERVICES}
+        />
         <ExtraServices />
         <ServiceArea />
         <Gallery />

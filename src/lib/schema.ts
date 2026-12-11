@@ -5,7 +5,7 @@
 // places, and they drifted apart. Now there is exactly one place to edit each
 // fact; this file just re-shapes it into schema.org form.
 import { BUSINESS, AREA_SERVED, GREEN_ZONE_SUBURBS, RED_ZONE_EXAMPLES, GOOGLE_REVIEWS, SITE_URL } from "@/data/business";
-import { SERVICES, type ServicePackage } from "@/data/services";
+import { ALL_SERVICES, serviceHref, type ServicePackage } from "@/data/services";
 import { EXTRA_SERVICES } from "@/data/extraServices";
 import { FAQS, type Faq } from "@/data/faqs";
 import { TESTIMONIALS } from "@/data/testimonials";
@@ -51,7 +51,10 @@ const websiteNode = () => ({
   inLanguage: "en-AU",
 });
 
-const localBusinessNode = () => ({
+// Who the business is: declared on every page, so a crawler or AI assistant
+// reading any single page (not just the homepage) gets the name, phone,
+// hours and service area. Search engines don't follow an @id to another page.
+const businessIdentityNode = () => ({
   "@type": "AutoWash",
   "@id": `${SITE_URL}/#localbusiness`,
   name: BUSINESS.name,
@@ -62,7 +65,6 @@ const localBusinessNode = () => ({
   image: BUSINESS.ogImageUrl,
   logo: BUSINESS.logoUrl,
   hasMap: BUSINESS.googleMapsUrl,
-  keywords: BUSINESS.keywords,
   sameAs: [BUSINESS.googleMapsUrl],
   openingHours: BUSINESS.openingHours,
   address: {
@@ -74,6 +76,12 @@ const localBusinessNode = () => ({
     ...BUSINESS.geo,
   },
   areaServed: areaServedNodes,
+});
+
+// Homepage version: adds the rating, reviews and price list shown on that page.
+const localBusinessNode = () => ({
+  ...businessIdentityNode(),
+  keywords: BUSINESS.keywords,
   aggregateRating: {
     "@type": "AggregateRating",
     ratingValue: GOOGLE_REVIEWS.rating,
@@ -83,18 +91,20 @@ const localBusinessNode = () => ({
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Car Detailing Services",
-    itemListElement: SERVICES.map((s) => ({
+    itemListElement: ALL_SERVICES.map((s) => ({
       "@type": "Offer",
       name: s.title,
       description: s.description,
       priceCurrency: "AUD",
       price: String(s.price),
+      url: `${SITE_URL}${serviceHref(s.id)}`,
     })),
   },
 });
 
+// Every priced service with its own page (packages + Headlight Restoration).
 const coreServiceNodes = () =>
-  SERVICES.map((s) => ({
+  ALL_SERVICES.map((s) => ({
     "@type": "Service",
     "@id": `${SITE_URL}/#${s.id}`,
     name: s.title,
@@ -105,15 +115,15 @@ const coreServiceNodes = () =>
       "@type": "Offer",
       priceCurrency: "AUD",
       price: String(s.price),
-      url: `${SITE_URL}/#${s.id}`,
+      url: `${SITE_URL}${serviceHref(s.id)}`,
     },
   }));
 
-// Add-ons that duplicate a core priced package (e.g. "Ceramic Coating" is
-// both a core Service and listed as an extra) are skipped here so the graph
-// never declares the same Service twice under two different @ids.
+// Add-ons that are also a priced service with its own page (Ceramic Coating,
+// Headlight Restoration) are skipped here: they're already declared above,
+// with their price, and the same @id must not appear twice with different facts.
 const extraServiceNodes = () =>
-  EXTRA_SERVICES.filter((extra) => !SERVICES.some((s) => s.title === extra.label)).map((extra) => ({
+  EXTRA_SERVICES.filter((extra) => !ALL_SERVICES.some((s) => s.title === extra.label)).map((extra) => ({
     "@type": "Service",
     "@id": `${SITE_URL}/#${extra.id}`,
     name: extra.label,
@@ -156,9 +166,9 @@ export const buildHomepageSchema = (pageTitle: string) => ({
 });
 
 /**
- * Graph for secondary pages — a WebPage node referencing the same
- * business/website entities declared on the homepage, so the entity stays
- * consistent without re-declaring markup for content that isn't on that page
+ * Graph for secondary pages — the website and business identity (same @ids
+ * as the homepage) plus a WebPage node, without re-declaring markup for
+ * content that isn't on that page
  * (declaring FAQPage/Service on a page with no FAQs or services visible would
  * itself be a structured-data mismatch). Pass `options.services`/`options.faq`
  * when the page actually renders those sections (e.g. /services).
@@ -171,6 +181,8 @@ export const buildPageSchema = (
 ) => ({
   "@context": "https://schema.org",
   "@graph": [
+    websiteNode(),
+    businessIdentityNode(),
     webPageNode(url, pageTitle),
     ...(breadcrumbs ? [breadcrumbNode(breadcrumbs)] : []),
     ...(options?.services ? coreServiceNodes() : []),
@@ -182,6 +194,8 @@ export const buildPageSchema = (
 export const buildServicePageSchema = (service: ServicePackage, url: string, pageTitle: string, breadcrumbs: Crumb[]) => ({
   "@context": "https://schema.org",
   "@graph": [
+    websiteNode(),
+    businessIdentityNode(),
     webPageNode(url, pageTitle),
     {
       "@type": "Service",
@@ -207,6 +221,8 @@ export const buildServicePageSchema = (service: ServicePackage, url: string, pag
 export const buildSuburbPageSchema = (suburb: Suburb, url: string, pageTitle: string, breadcrumbs: Crumb[]) => ({
   "@context": "https://schema.org",
   "@graph": [
+    websiteNode(),
+    businessIdentityNode(),
     webPageNode(url, pageTitle),
     {
       "@type": "Service",
@@ -224,6 +240,8 @@ export const buildSuburbPageSchema = (suburb: Suburb, url: string, pageTitle: st
 export const buildGuidePageSchema = (guide: Guide, url: string, pageTitle: string, breadcrumbs: Crumb[]) => ({
   "@context": "https://schema.org",
   "@graph": [
+    websiteNode(),
+    businessIdentityNode(),
     webPageNode(url, pageTitle),
     {
       "@type": "Article",

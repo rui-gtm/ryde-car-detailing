@@ -56,7 +56,7 @@ const raw: Omit<ServicePackage, "id">[] = [
       "Dirt, grime & brake-dust removal",
       "Wheel & tyre cleanse",
       "Streak-free exterior windows",
-      "Quick-dry, polished finish",
+      "Quick-dry, spotless finish",
     ],
     recommendedExtras: ["Clay Bar Treatment", "Headlight Restoration", "Exterior Plastics Restoration"],
     faqs: [
@@ -84,7 +84,9 @@ const raw: Omit<ServicePackage, "id">[] = [
     bestFor: "A full inside-and-out refresh — our most popular package for a like-new result.",
     features: [
       "Full interior deep clean",
+      "Steam clean throughout the interior",
       "Complete exterior wash + wheel clean",
+      "3 month ceramic sealant on the exterior",
       "Streak-free interior & exterior windows",
       "Interior scrub, stain removal & decontamination",
       "Tyre shine for a refined finish",
@@ -95,6 +97,7 @@ const raw: Omit<ServicePackage, "id">[] = [
         label: "Interior",
         items: [
           "Full interior deep clean",
+          "Steam clean throughout the interior",
           "Interior scrub, stain removal & decontamination",
           "Full-vehicle vacuum throughout",
           "Streak-free interior windows",
@@ -104,6 +107,7 @@ const raw: Omit<ServicePackage, "id">[] = [
         label: "Exterior",
         items: [
           "Complete exterior wash + wheel clean",
+          "3 month ceramic sealant on the exterior",
           "Tyre shine for a refined finish",
           "Streak-free exterior windows",
         ],
@@ -113,7 +117,7 @@ const raw: Omit<ServicePackage, "id">[] = [
     faqs: [
       {
         q: "What's included in the Full Detail?",
-        a: "A full interior deep clean (vacuum, scrub, stain removal and decontamination) plus a complete exterior wash and wheel clean, streak-free windows inside and out, and tyre shine for a refined finish.",
+        a: "A full interior deep clean with a steam clean, a complete exterior wash with wheels, a 3 month ceramic sealant on the exterior, and tyre shine for a refined finish.",
       },
       {
         q: "How long does the Full Detail take?",
@@ -130,30 +134,28 @@ const raw: Omit<ServicePackage, "id">[] = [
     packageValue: "ceramic",
     serviceType: "Mobile car detailing",
     description: "Elite paint protection with a superior gloss finish.",
-    price: 599,
+    price: 699,
     duration: "Half a day",
     bestFor: "Owners who want long-term paint protection and a showroom-gloss finish that lasts.",
     features: [
-      "Paint decontamination & professional surface prep",
-      "High-gloss, mirror-like finish",
-      "UV & chemical resistance",
-      "Hydrophobic water-beading performance",
-      "10H hardness formula for long-term durability",
-      "1-year or 7-year protection kit options",
+      "Full paint clean and prep before the coating goes on",
+      "Deep, mirror-like gloss",
+      "Protects against UV and harsh chemicals",
+      "Water beads up and rolls off the paint",
+      "Multiple year protection options",
     ],
     inclusionGroups: [
       {
         label: "Preparation",
-        items: ["Paint decontamination", "Professional surface prep"],
+        items: ["Full paint clean", "Professional surface prep"],
       },
       {
         label: "Protection",
         items: [
-          "High-gloss, mirror-like finish",
-          "UV & chemical resistance",
-          "Hydrophobic water-beading performance",
-          "10H hardness formula for long-term durability",
-          "1-year or 7-year protection kit options",
+          "Deep, mirror-like gloss",
+          "Protects against UV and harsh chemicals",
+          "Water beads up and rolls off the paint",
+          "Multiple year protection options",
         ],
       },
     ],
@@ -161,7 +163,7 @@ const raw: Omit<ServicePackage, "id">[] = [
     faqs: [
       {
         q: "How long does Ceramic Coating protection last?",
-        a: "You can choose between a 1-year or 7-year protection kit, depending on how long you want the coating to last.",
+        a: "There are multiple year options, depending on how long you want the coating to last. Get in touch and we will help you choose the right one for your car.",
       },
       {
         q: "How long does the Ceramic Coating service take?",
@@ -176,6 +178,46 @@ const raw: Omit<ServicePackage, "id">[] = [
 ];
 
 export const SERVICES: ServicePackage[] = raw.map((s) => ({ id: slugify(s.title), ...s }));
+
+// Single-purpose restoration jobs. Shown in their own section on /services (same card as the
+// core packages above), and each has its own detail page and booking option.
+const restorationRaw: Omit<ServicePackage, "id">[] = [
+  {
+    title: "Headlight Restoration",
+    packageValue: "headlight",
+    serviceType: "Mobile headlight restoration",
+    description: "Cloudy, yellowed headlights restored to a clear finish.",
+    price: 100,
+    duration: "1–2 hours",
+    bestFor: "Cars with foggy, yellowed or oxidised headlight lenses.",
+    features: [
+      "Deep clean of both headlight lenses",
+      "Sanding and polishing to remove haze and oxidation",
+      "Clearer, brighter-looking lenses",
+      "Protective finish applied once restored",
+    ],
+    recommendedExtras: ["Clay Bar Treatment", "Exterior Plastics Restoration", "Step 1 Paint Correction"],
+    faqs: [
+      {
+        q: "How long does headlight restoration take?",
+        a: "Usually 1–2 hours, depending on how cloudy or yellowed the lenses are.",
+      },
+      {
+        q: "Can you fix cracked headlights or moisture inside the housing?",
+        a: "No. Restoration improves cloudy, yellowed or oxidised lenses on the outside. It can't repair cracks or moisture inside the headlight.",
+      },
+      {
+        q: "Do I need to supply water or power?",
+        a: "Yes. We need access to a standard mains water supply and a power outlet close to the car. If that isn’t possible, contact us before booking.",
+      },
+    ],
+  },
+];
+
+export const RESTORATION_SERVICES: ServicePackage[] = restorationRaw.map((s) => ({ id: slugify(s.title), ...s }));
+
+// Every service that has its own detail page.
+export const ALL_SERVICES: ServicePackage[] = [...SERVICES, ...RESTORATION_SERVICES];
 
 // Every page/component that links to a service detail page derives the URL
 // slug from `service.id` (which is prefixed "service-" for schema @id use) —
