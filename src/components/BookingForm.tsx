@@ -274,7 +274,8 @@ const BookingForm = ({ defaultPackage, onSuccess, confirmChecklist, contactPhone
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+      <form onSubmit={form.handleSubmit(onSubmit)} className="booking-form space-y-5">
+        <p className="booking-group">Your details</p>
         <FormField
           control={form.control}
           name="name"
@@ -316,6 +317,7 @@ const BookingForm = ({ defaultPackage, onSuccess, confirmChecklist, contactPhone
             )}
           />
         </div>
+        <p className="booking-group">Your vehicle</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <FormField
             control={form.control}
@@ -354,7 +356,7 @@ const BookingForm = ({ defaultPackage, onSuccess, confirmChecklist, contactPhone
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
-                    <SelectItem value="basic">Basic Exterior Wash</SelectItem>
+                    <SelectItem value="basic">Ryde's Exterior Special</SelectItem>
                     <SelectItem value="premium">Full Detail</SelectItem>
                     <SelectItem value="ceramic">Ceramic Coating</SelectItem>
                     <SelectItem value="headlight">Headlight Restoration</SelectItem>
@@ -393,6 +395,7 @@ const BookingForm = ({ defaultPackage, onSuccess, confirmChecklist, contactPhone
             )}
           />
         </div>
+        <p className="booking-group">When and where</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <FormField
             control={form.control}
@@ -514,7 +517,7 @@ const BookingForm = ({ defaultPackage, onSuccess, confirmChecklist, contactPhone
         )}
         <Button
           type={isMobile ? "button" : "submit"}
-          className="w-full"
+          className="h-14 w-full text-base"
           disabled={isSubmitting || (!isMobile && !agreeToTerms)}
           onClick={isMobile ? handleMobileSubmitClick : undefined}
         >

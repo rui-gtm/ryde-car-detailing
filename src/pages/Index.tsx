@@ -6,11 +6,10 @@ import Services from "@/components/Services";
 import FAQ from "@/components/FAQ";
 import ExtraServices from "@/components/ExtraServices";
 import Standards from "@/components/Standards";
-import HowItWorks from "@/components/HowItWorks";
 import ServiceArea from "@/components/ServiceArea";
 import Gallery from "@/components/Gallery";
 import Testimonial from "@/components/Testimonial";
-import ReadingSection from "@/components/ReadingSection";
+import HomeBooking from "@/components/HomeBooking";
 import CTA from "@/components/CTA";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
@@ -45,20 +44,19 @@ const Index = () => {
             7. (Researchers) I want to read more first             Guides
             8. Ready.                                              Final call to action */}
         <Hero />
-        <Services fade />
+        <Services />
         <Services
           headless
           sectionId="restoration"
           services={RESTORATION_SERVICES}
         />
-        <ExtraServices />
-        <ServiceArea />
         <Gallery />
+        <ServiceArea />
         <Testimonial />
         <Standards />
-        <HowItWorks tone="plain" />
-        <FAQ tone="plain" />
-        <ReadingSection />
+        <HomeBooking />
+        <FAQ tone="plain"/>
+        <ExtraServices />
         <CTA />
       </main>
       <Footer />

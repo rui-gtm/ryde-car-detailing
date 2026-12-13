@@ -16,6 +16,7 @@ import { BUSINESS } from "@/data/business";
 import SectionHeading from "@/components/SectionHeading";
 import CeramicMedia from "@/components/CeramicMedia";
 import CeramicPricing from "@/components/CeramicPricing";
+import CeramicOptions from "@/components/CeramicOptions";
 import foamPhoto from "@/assets/exterior-foam.webp";
 import headlightPhoto from "@/assets/headlight-before-after.webp";
 import interiorPhoto from "@/assets/interiorImage-4.webp";
@@ -66,6 +67,7 @@ const ServiceDetail = () => {
       {isCeramic ? (
         <>
           <CeramicPricing service={service} />
+          <CeramicOptions packageValue={service.packageValue} />
           <CeramicMedia />
         </>
       ) : (
@@ -149,7 +151,7 @@ const ServiceDetail = () => {
           <div>
             <SectionHeading eyebrow="Pricing" title={`${service.title} Price`} />
             <div className="grid md:grid-cols-2 gap-6 items-stretch">
-              <Card className="h-full border-white/40 bg-white/10 text-white">
+              <Card className="h-full border-white/20 bg-[hsl(214_45%_13%/0.95)] text-white">
                 <CardContent className="p-8">
                   <p className="text-sm uppercase tracking-wider text-white/60">Starting from</p>
                   <p className="mt-1 mb-3 text-6xl font-semibold tracking-tight">${service.price}</p>
@@ -162,24 +164,42 @@ const ServiceDetail = () => {
                 </CardContent>
               </Card>
 
-              <Card className="h-full">
-                <CardHeader className="p-8 pb-4">
-                  <CardTitle className="text-xl">Often paired with</CardTitle>
-                </CardHeader>
-                <CardContent className="px-8 pb-8">
-                  <ul className="space-y-4">
-                    {service.recommendedExtras.map((extra) => {
-                      const Icon = EXTRA_SERVICE_ICONS[extra];
-                      return (
-                        <li key={extra} className="flex items-center gap-3">
-                          <Icon className="w-6 h-6 shrink-0 text-primary" />
-                          <span className="text-base font-medium text-foreground">{extra}</span>
+              {service.packageValue === "basic" ? (
+                <Card className="h-full">
+                  <CardHeader className="p-8 pb-4">
+                    <CardTitle className="text-xl">What's included</CardTitle>
+                  </CardHeader>
+                  <CardContent className="px-8 pb-8">
+                    <ul className="space-y-4">
+                      {service.features.map((feature) => (
+                        <li key={feature} className="flex items-start gap-3">
+                          <Check className="mt-1 h-5 w-5 shrink-0 text-white" />
+                          <span className="text-base text-foreground">{feature}</span>
                         </li>
-                      );
-                    })}
-                  </ul>
-                </CardContent>
-              </Card>
+                      ))}
+                    </ul>
+                  </CardContent>
+                </Card>
+              ) : (
+                <Card className="h-full">
+                  <CardHeader className="p-8 pb-4">
+                    <CardTitle className="text-xl">Often paired with</CardTitle>
+                  </CardHeader>
+                  <CardContent className="px-8 pb-8">
+                    <ul className="space-y-4">
+                      {service.recommendedExtras.map((extra) => {
+                        const Icon = EXTRA_SERVICE_ICONS[extra];
+                        return (
+                          <li key={extra} className="flex items-center gap-3">
+                            <Icon className="w-6 h-6 shrink-0 text-primary" />
+                            <span className="text-base font-medium text-foreground">{extra}</span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </CardContent>
+                </Card>
+              )}
             </div>
           </div>
         </div>

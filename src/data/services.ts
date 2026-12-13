@@ -11,6 +11,8 @@ import { EXTRA_SERVICES } from "@/data/extraServices";
 // schema @id — deliberately keeps the old slug (decided 2026-10-26).
 const LEGACY_SLUGS: Record<string, string> = {
   "Full Detail": "Premium Full Detail",
+  // Renamed from "Basic Exterior Wash"; the URL (/services/basic-exterior-wash) stays the same.
+  "Ryde's Exterior Special": "Basic Exterior Wash",
 };
 
 const slugify = (title: string) => `service-${slugifyBase(LEGACY_SLUGS[title] ?? title)}`;
@@ -34,7 +36,7 @@ export type ServicePackage = {
   // Optional two-column breakdown of `features` for the per-service detail
   // page's Inclusions section — only worth showing for packages that combine
   // distinct categories of work (e.g. interior + exterior). Single-focus
-  // packages (Basic Exterior Wash) omit this and the
+  // packages (Ryde's Exterior Special) omit this and the
   // Inclusions section doesn't render at all for them.
   inclusionGroups?: { label: string; items: string[] }[];
   // Extra Services (src/data/extraServices.ts) commonly booked alongside this
@@ -44,7 +46,7 @@ export type ServicePackage = {
 
 const raw: Omit<ServicePackage, "id">[] = [
   {
-    title: "Basic Exterior Wash",
+    title: "Ryde's Exterior Special",
     packageValue: "basic",
     serviceType: "Mobile car wash",
     description: "Essential exterior care, finished to a premium standard.",
@@ -54,19 +56,21 @@ const raw: Omit<ServicePackage, "id">[] = [
     features: [
       "Hand contact wash for a gentle, swirl-free clean",
       "Dirt, grime & brake-dust removal",
-      "Wheel & tyre cleanse",
+      "Clay bar treatment",
+      "Wheel, rim & tyre cleanse, including inside the wheel barrels",
       "Streak-free exterior windows",
+      "3 month ceramic sealant",
       "Quick-dry, spotless finish",
     ],
-    recommendedExtras: ["Clay Bar Treatment", "Headlight Restoration", "Exterior Plastics Restoration"],
+    recommendedExtras: ["Headlight Restoration", "Exterior Plastics Restoration", "Step 1 Paint Correction"],
     faqs: [
       {
-        q: "How long does a Basic Exterior Wash take?",
+        q: "How long does Ryde's Exterior Special take?",
         a: "Usually 45–90 minutes, depending on vehicle size and how dirty it is.",
       },
       {
         q: "Does it include the wheels and tyres?",
-        a: "Yes — a wheel and tyre cleanse is included in every Basic Exterior Wash.",
+        a: "Yes. The wheels, rims and tyres are cleaned, including inside the wheel barrels, as part of every Ryde's Exterior Special.",
       },
       {
         q: "Do I need to supply water or power?",
@@ -142,7 +146,7 @@ const raw: Omit<ServicePackage, "id">[] = [
       "Deep, mirror-like gloss",
       "Protects against UV and harsh chemicals",
       "Water beads up and rolls off the paint",
-      "Multiple year protection options",
+      "3, 5, 7 or 10 year protection options",
     ],
     inclusionGroups: [
       {
@@ -155,7 +159,7 @@ const raw: Omit<ServicePackage, "id">[] = [
           "Deep, mirror-like gloss",
           "Protects against UV and harsh chemicals",
           "Water beads up and rolls off the paint",
-          "Multiple year protection options",
+          "3, 5, 7 or 10 year protection options",
         ],
       },
     ],
@@ -163,7 +167,7 @@ const raw: Omit<ServicePackage, "id">[] = [
     faqs: [
       {
         q: "How long does Ceramic Coating protection last?",
-        a: "There are multiple year options, depending on how long you want the coating to last. Get in touch and we will help you choose the right one for your car.",
+        a: "There are 3, 5, 7 and 10 year options, depending on how long you want the coating to last. Get in touch and we will help you choose the right one for your car.",
       },
       {
         q: "How long does the Ceramic Coating service take?",

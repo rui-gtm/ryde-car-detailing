@@ -56,7 +56,6 @@ export const buildLlmsTxt = () => {
     "## Other pages",
     "",
     `- [All services and prices](${SITE_URL}/services)`,
-    `- [About](${SITE_URL}/about)`,
     `- [Terms & Conditions](${SITE_URL}/terms)`,
     `- [Google Maps listing](${BUSINESS.googleMapsUrl})`,
     "",

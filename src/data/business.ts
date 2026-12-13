@@ -7,6 +7,8 @@ export const SITE_URL = "https://www.rydecardetailing.com";
 
 export const BUSINESS = {
   name: "Ryde Car Detailing",
+  legalName: "Jared Olivier Yu trading as Ryde Car Detailing",
+  abn: "62 938 690 279",
   url: SITE_URL,
   description:
     "Professional mobile car wash and detailing service in Ryde, NSW. We come to your home or office. Services include mobile car wash, full detail, and ceramic coating.",
@@ -67,6 +69,6 @@ export const listText = (items: readonly string[]) =>
 // used to also be hardcoded (and stale) in the unused GoogleRatingSection.tsx,
 // which is why the two disagreed. Last checked against Google: 2026-10-26.
 export const GOOGLE_REVIEWS = {
-  rating: 4.9,
+  rating: 5,
   count: 70,
 } as const;

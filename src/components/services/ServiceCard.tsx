@@ -40,8 +40,8 @@ const ServiceCard = ({
       <div
         className={`relative flex h-full flex-col rounded-xl p-7 transition-colors duration-200 lg:p-8 ${
           isPopular
-            ? "bg-white/10 text-white"
-            : "bg-white/[0.06] text-card-foreground hover:bg-white/10"
+            ? "border-white/25 bg-[hsl(214_45%_13%/0.95)] text-white"
+            : "border-border bg-panel/90 text-card-foreground hover:border-white/40"
         }`}
       >
         {/* Sits on the card's top edge, half above and half below it. Solid so

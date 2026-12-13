@@ -39,7 +39,7 @@ const CeramicPricing = ({ service }: { service: ServicePackage }) => (
             className="aspect-[5/4] h-full w-full rounded-xl border border-border object-cover object-[50%_58%]"
           />
 
-          <div className="flex flex-col rounded-xl border border-white/40 bg-white/10 p-8 text-white lg:p-10">
+          <div className="flex flex-col rounded-xl border border-white/20 bg-[hsl(214_45%_13%/0.95)] p-8 text-white lg:p-10">
             <p className="text-sm uppercase tracking-wider text-white/60">Starting from</p>
             <p className="mt-1 text-7xl font-semibold tracking-tight">${service.price}</p>
             <p className="mt-2 text-base text-white/70">{service.duration}</p>

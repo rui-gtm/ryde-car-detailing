@@ -51,10 +51,10 @@ const ServicesOverview = () => {
         tone="muted"
         services={RESTORATION_SERVICES}
       />
-      <ExtraServices />
       <ServiceComparison />
       <HowItWorks tone="plain" />
       <FAQ tone="muted" />
+      <ExtraServices />
       <CTA />
     </PageShell>
   );

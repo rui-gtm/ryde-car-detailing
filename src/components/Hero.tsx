@@ -163,7 +163,13 @@ const Hero = () => {
 
         <div className="hero-fade mt-6 flex flex-row items-center justify-center gap-3 sm:mt-10" style={delay("0.68s")}>
           <Button size="lg" className="group h-11 gap-2 px-5 text-sm sm:h-12 sm:px-8 sm:text-base" asChild>
-            <Link to="/book">
+            <Link
+              to="/book"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById("booking")?.scrollIntoView({ behavior: "smooth" });
+              }}
+            >
               Get a Quote
               <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </Link>

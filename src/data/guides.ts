@@ -47,8 +47,8 @@ const raw: (Omit<Guide, "slug" | "published" | "updated"> & Partial<Pick<Guide, 
       {
         heading: "When a wash is enough",
         paragraphs: [
-          `If your car just needs the outside refreshed — regular maintenance, nothing spilled or ground into the carpets — our Basic Exterior Wash (from $${priceFor(
-            "Basic Exterior Wash",
+          `If your car just needs the outside refreshed — regular maintenance, nothing spilled or ground into the carpets — our Ryde's Exterior Special (from $${priceFor(
+            "Ryde's Exterior Special",
           )}) covers the hand wash, wheel and tyre clean, and streak-free windows.`,
         ],
       },

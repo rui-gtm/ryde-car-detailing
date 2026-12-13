@@ -65,7 +65,7 @@ const ServiceArea = () => {
           <div className="space-y-6">
 
             {/* Suburbs */}
-            <div className="mt-4 bg-white/[0.06] rounded-xl p-6">
+            <div className="mt-4 bg-panel/90 rounded-xl border border-border p-6">
               <p className="text-base text-muted-foreground leading-relaxed">
                 We proudly service {AREA_SERVED_TEXT}, and surrounding suburbs.
               </p>
@@ -75,14 +75,14 @@ const ServiceArea = () => {
                 which zone is shown on the map itself and spelled out in the
                 "What areas do you service?" FAQ, not repeated here. */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
-              <div className="flex items-center gap-4 px-5 py-5 bg-white/[0.06] rounded-xl">
+              <div className="flex items-center gap-4 px-5 py-5 bg-panel/90 rounded-xl border border-border">
                 <div className="w-4 h-4 rounded-full bg-green-500 shrink-0" />
                 <div>
                   <p className="text-base font-semibold text-foreground">Green Zone</p>
                   <p className="text-base text-muted-foreground mt-1">No outcall fee</p>
                 </div>
               </div>
-              <div className="flex items-center gap-4 px-5 py-5 bg-white/[0.06] rounded-xl">
+              <div className="flex items-center gap-4 px-5 py-5 bg-panel/90 rounded-xl border border-border">
                 <div className="w-4 h-4 rounded-full bg-red-500 shrink-0" />
                 <div>
                   <p className="text-base font-semibold text-foreground">Red Zone</p>
@@ -92,7 +92,7 @@ const ServiceArea = () => {
             </div>
 
             {/* Contact */}
-            <div className="bg-white/[0.06] rounded-xl p-6 scroll-mt-28" id="contact">
+            <div className="bg-panel/90 rounded-xl border border-border p-6 scroll-mt-28" id="contact">
               <h3 className="text-xl font-bold text-foreground mb-2">Contact Us</h3>
               <p className="text-base text-muted-foreground mb-1">
                 Not sure if we serve your area? Give us a call! We're happy to answer any questions.
@@ -133,7 +133,7 @@ const ServiceArea = () => {
               Hunters Hill.
             </p>
             <p>
-              Whether you need a quick basic exterior wash before the weekend, a full detail to
+              Whether you need a quick exterior wash before the weekend, a full detail to
               remove pet hair and stains, or a ceramic coating to protect your paint for years, our local
               detailers know the area and can usually fit you in within days, not weeks. Being based
               locally means less travel time for us and lower outcall fees for you — most of our core

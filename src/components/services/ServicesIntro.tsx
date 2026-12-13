@@ -5,7 +5,7 @@ import exteriorImage from "@/assets/exteriorImage-3.webp";
 const POINTS = [
   "Hand washing only — never automatic brushes",
   "Wheels and tyres included in every service",
-  "Steam clean and a 3 month ceramic sealant included in the Full Detail",
+  "3 month ceramic sealant included with Ryde's Exterior Special and the Full Detail",
   "Prices fixed by package, not quoted on arrival",
 ];
 

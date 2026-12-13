@@ -6,7 +6,7 @@ import logo from "@/assets/logo-new.webp";
 import { SERVICES, RESTORATION_SERVICES, serviceHref } from "@/data/services";
 import { BUSINESS } from "@/data/business";
 
-// Minimal nav: logo, four links, one button — shown from lg (1024px) up;
+// Minimal nav: logo, three links, one button — shown from lg (1024px) up;
 // phones and tablets get the full-screen menu. Areas, Guides and Terms stay
 // reachable from the footer.
 
@@ -58,6 +58,15 @@ const Header = ({ heroOverlay }: { heroOverlay?: boolean }) => {
     }
   };
 
+  // On the homepage the booking form is on the page, so "Get a Quote" scrolls to it; elsewhere it opens /book.
+  const goToBooking = (e: MouseEvent) => {
+    closeMenu();
+    if (location.pathname === "/") {
+      e.preventDefault();
+      document.getElementById("booking")?.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   // Transparent over a dark hero until the page scrolls. Pages without a dark hero pass heroOverlay={false}.
   const overHero = (heroOverlay ?? location.pathname === "/") && !isScrolled && !menuOpen;
   const ceramic = SERVICES.find((s) => s.packageValue === "ceramic");
@@ -66,7 +75,6 @@ const Header = ({ heroOverlay }: { heroOverlay?: boolean }) => {
   const detailingActive =
     isPathActive("/services", location.pathname) && !isPathActive(ceramicHref, location.pathname);
   const ceramicActive = isPathActive(ceramicHref, location.pathname);
-  const aboutActive = isPathActive("/about", location.pathname);
 
   return (
     <>
@@ -124,9 +132,6 @@ const Header = ({ heroOverlay }: { heroOverlay?: boolean }) => {
               <Link to={ceramicHref} className={linkClass(ceramicActive, overHero)}>
                 Ceramic Coating
               </Link>
-              <Link to="/about" className={linkClass(aboutActive, overHero)}>
-                About
-              </Link>
             </nav>
 
             <div className="hidden items-center gap-3 lg:flex">
@@ -142,7 +147,7 @@ const Header = ({ heroOverlay }: { heroOverlay?: boolean }) => {
                 </a>
               )}
               <Button asChild className="gap-1.5">
-                <Link to="/book">
+                <Link to="/book" onClick={goToBooking}>
                   Get a Quote
                   <ArrowUpRight className="h-4 w-4" />
                 </Link>
@@ -190,7 +195,6 @@ const Header = ({ heroOverlay }: { heroOverlay?: boolean }) => {
               })),
             },
             { label: "Ceramic Coating", to: ceramicHref, active: ceramicActive },
-            { label: "About", to: "/about", active: aboutActive },
           ].map((item, i) => (
             <div
               key={item.label}
@@ -240,7 +244,7 @@ const Header = ({ heroOverlay }: { heroOverlay?: boolean }) => {
 
         <div className="space-y-4">
           <Button size="lg" className="h-14 w-full gap-2 text-base" asChild>
-            <Link to="/book" onClick={closeMenu} tabIndex={menuOpen ? 0 : -1}>
+            <Link to="/book" onClick={goToBooking} tabIndex={menuOpen ? 0 : -1}>
               Get a Quote
               <ArrowUpRight className="h-4 w-4" />
             </Link>
