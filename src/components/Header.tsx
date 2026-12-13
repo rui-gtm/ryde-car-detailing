@@ -22,7 +22,7 @@ const isPathActive = (to: string, pathname: string) =>
 // gets a short underline.
 const linkClass = (active: boolean, overHero: boolean) =>
   [
-    "relative whitespace-nowrap py-1 text-sm font-medium text-white transition-colors xl:text-base",
+    "relative whitespace-nowrap py-1 text-base font-medium text-white transition-colors xl:text-lg",
     "after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-white after:transition-transform after:duration-200",
     active ? "after:scale-x-100" : "after:scale-x-0 hover:text-white/80",
     overHero ? "[text-shadow:0_1px_10px_rgba(0,0,0,0.85)]" : "",
@@ -80,7 +80,7 @@ const Header = ({ heroOverlay }: { heroOverlay?: boolean }) => {
     <>
       <header
         className={`fixed left-0 right-0 z-[60] border-b transition-[top,background-color,border-color] duration-300 ${
-          location.pathname === "/" && !isScrolled && !menuOpen ? "top-9" : "top-0"
+          location.pathname === "/" && !isScrolled && !menuOpen ? "top-11 sm:top-12" : "top-0"
         } ${
           overHero || menuOpen
             ? "border-transparent bg-transparent"
@@ -148,7 +148,7 @@ const Header = ({ heroOverlay }: { heroOverlay?: boolean }) => {
                   <Instagram className="h-5 w-5" />
                 </a>
               )}
-              <Button asChild className="gap-1.5">
+              <Button asChild size="lg" className="gap-1.5 text-base">
                 <Link to="/book" onClick={goToBooking}>
                   Get a Quote
                   <ArrowUpRight className="h-4 w-4" />

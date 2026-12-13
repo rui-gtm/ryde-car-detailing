@@ -96,9 +96,10 @@ const Hero = () => {
       <div className="hero-glow pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-ink/85 via-ink/45 to-transparent" aria-hidden="true" />
       {/* Top strip: the phone number and a nudge to the form */}
-      <div className="absolute inset-x-0 top-0 z-[55] h-9 truncate bg-sky-800 px-4 text-center text-xs font-medium leading-9 text-white sm:text-sm">
+      <div className="absolute inset-x-0 top-0 z-[55] flex h-11 items-center justify-center bg-sky-800 px-4 text-center text-sm font-medium text-white sm:h-12 sm:text-lg">
+        <p>
         <span className="max-sm:hidden">Sydney Ceramic Coating &amp; Detailing. </span>Call{" "}
-        <a href={BUSINESS.phoneHref} className="font-semibold underline underline-offset-2">
+        <a href={BUSINESS.phoneHref} className="text-base font-bold underline underline-offset-2 sm:text-xl">
           {BUSINESS.phoneDisplay}
         </a>{" "}
         or{" "}
@@ -113,6 +114,7 @@ const Hero = () => {
           fill in the form
         </a>{" "}
         today.
+        </p>
       </div>
 
       {/* Darker on the left, where the text sits */}
