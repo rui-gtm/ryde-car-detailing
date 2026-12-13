@@ -120,7 +120,7 @@ const Hero = () => {
       {/* Darker on the left, where the text sits */}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink/75 via-ink/35 to-ink/10 max-lg:hidden" aria-hidden="true" />
 
-      <div className="container relative mx-auto grid flex-1 items-center gap-10 px-4 pb-16 pt-32 sm:pt-40 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-14 lg:px-8 lg:pb-20">
+      <div className="container relative mx-auto grid flex-1 items-center gap-10 px-4 pb-16 pt-32 sm:pt-44 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-14 lg:px-8 lg:pb-20">
         {/* Left: the message */}
         <div className="flex flex-col items-center text-center">
           <a
@@ -202,12 +202,23 @@ const Hero = () => {
           </div>
         </div>
 
-        {/* Right: the inquiry box. Same form, API and email as the /book page. */}
-        <div
-          id="booking"
-          className="hero-fade scroll-mt-28 rounded-2xl border border-white/10 bg-panel/90 p-6 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)] backdrop-blur-md sm:p-8"
-          style={delay("0.5s")}
-        >
+        {/* Right: the number, then the inquiry box. Same form, API and email as the /book page. */}
+        <div className="flex flex-col gap-4">
+          <a
+            href={BUSINESS.phoneHref}
+            className="hero-fade inline-flex items-center gap-3 self-end rounded-full border border-white/25 bg-panel/80 px-6 py-3 text-xl font-semibold text-white backdrop-blur-md transition-colors hover:bg-white/10 sm:text-2xl"
+            style={delay("0.45s")}
+            aria-label={`Call ${BUSINESS.phoneDisplay}`}
+          >
+            <Phone className="h-5 w-5 text-sky-300 sm:h-6 sm:w-6" aria-hidden="true" />
+            {BUSINESS.phoneDisplay}
+          </a>
+
+          <div
+            id="booking"
+            className="hero-fade scroll-mt-28 rounded-2xl border border-white/10 bg-panel/90 p-6 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)] backdrop-blur-md sm:p-8"
+            style={delay("0.5s")}
+          >
           <h2 className="text-2xl font-medium tracking-tight text-white">Get a quote</h2>
           <p className="mt-1 text-sm text-white/65">Tell us what you need and we&apos;ll call or email to confirm.</p>
           <div className="mt-6">
@@ -220,12 +231,7 @@ const Hero = () => {
               }}
             />
           </div>
-          <p className="mt-4 text-center text-sm text-white/60">
-            Want to pick a date and give your address?{" "}
-            <Link to="/book" className="font-medium text-white underline underline-offset-2">
-              Use the full booking form
-            </Link>
-          </p>
+          </div>
         </div>
       </div>
     </section>
