@@ -219,7 +219,7 @@ const Hero = () => {
             className="hero-fade scroll-mt-28 rounded-2xl border border-white/10 bg-panel/90 p-6 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)] backdrop-blur-md sm:p-8"
             style={delay("0.5s")}
           >
-          <h2 className="text-2xl font-medium tracking-tight text-white">Get a quote</h2>
+          <h2 className="text-2xl font-medium tracking-tight text-white">Get a Quote</h2>
           <p className="mt-1 text-sm text-white/65">Tell us what you need and we&apos;ll call or email to confirm.</p>
           <div className="mt-6">
             <BookingForm

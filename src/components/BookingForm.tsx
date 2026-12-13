@@ -488,7 +488,7 @@ const BookingForm = ({ defaultPackage, onSuccess, confirmChecklist, contactPhone
           name="message"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>{compact ? "Car and details" : "Additional Details"}</FormLabel>
+              <FormLabel>{compact ? "Car and Details" : "Additional Details"}</FormLabel>
               <FormControl>
                 <Textarea
                   placeholder={compact ? "Car make and model, suburb, anything we should know" : "Any specific requirements or questions?"}
