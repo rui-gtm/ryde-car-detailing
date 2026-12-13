@@ -79,7 +79,9 @@ const Header = ({ heroOverlay }: { heroOverlay?: boolean }) => {
   return (
     <>
       <header
-        className={`fixed left-0 right-0 top-0 z-[60] border-b transition-colors duration-300 ${
+        className={`fixed left-0 right-0 z-[60] border-b transition-[top,background-color,border-color] duration-300 ${
+          location.pathname === "/" && !isScrolled && !menuOpen ? "top-9" : "top-0"
+        } ${
           overHero || menuOpen
             ? "border-transparent bg-transparent"
             : "border-white/10 bg-ink/80 backdrop-blur"

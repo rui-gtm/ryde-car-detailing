@@ -9,7 +9,6 @@ import Standards from "@/components/Standards";
 import ServiceArea from "@/components/ServiceArea";
 import Gallery from "@/components/Gallery";
 import Testimonial from "@/components/Testimonial";
-import HomeBooking from "@/components/HomeBooking";
 import CTA from "@/components/CTA";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
@@ -54,7 +53,6 @@ const Index = () => {
         <ServiceArea />
         <Testimonial />
         <Standards />
-        <HomeBooking />
         <FAQ tone="plain"/>
         <ExtraServices />
         <CTA />

@@ -146,9 +146,11 @@ interface BookingFormProps {
   onSuccess?: () => void;
   confirmChecklist?: ChecklistItem[];
   contactPhone?: ContactPhone;
+  /** Short version for the hero: name, phone, email, service and a message. Same schema, same API. */
+  compact?: boolean;
 }
 
-const BookingForm = ({ defaultPackage, onSuccess, confirmChecklist, contactPhone }: BookingFormProps) => {
+const BookingForm = ({ defaultPackage, onSuccess, confirmChecklist, contactPhone, compact }: BookingFormProps) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showConfirmDialog, setShowConfirmDialog] = useState(false);
   const { toast } = useToast();
@@ -275,7 +277,7 @@ const BookingForm = ({ defaultPackage, onSuccess, confirmChecklist, contactPhone
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="booking-form space-y-5">
-        <p className="booking-group">Your details</p>
+        {!compact && <p className="booking-group">Your details</p>}
         <FormField
           control={form.control}
           name="name"
@@ -317,8 +319,9 @@ const BookingForm = ({ defaultPackage, onSuccess, confirmChecklist, contactPhone
             )}
           />
         </div>
-        <p className="booking-group">Your vehicle</p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {!compact && <p className="booking-group">Your vehicle</p>}
+        <div className={cn("grid grid-cols-1 gap-4", !compact && "sm:grid-cols-2")}>
+          {!compact && (
           <FormField
             control={form.control}
             name="vehicleType"
@@ -343,6 +346,7 @@ const BookingForm = ({ defaultPackage, onSuccess, confirmChecklist, contactPhone
               </FormItem>
             )}
           />
+          )}
           <FormField
             control={form.control}
             name="package"
@@ -367,6 +371,8 @@ const BookingForm = ({ defaultPackage, onSuccess, confirmChecklist, contactPhone
             )}
           />
         </div>
+        {!compact && (
+          <>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <FormField
             control={form.control}
@@ -475,15 +481,17 @@ const BookingForm = ({ defaultPackage, onSuccess, confirmChecklist, contactPhone
             </FormItem>
           )}
         />
+          </>
+        )}
         <FormField
           control={form.control}
           name="message"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Additional Details</FormLabel>
+              <FormLabel>{compact ? "Car and details" : "Additional Details"}</FormLabel>
               <FormControl>
                 <Textarea
-                  placeholder="Any specific requirements or questions?"
+                  placeholder={compact ? "Car make and model, suburb, anything we should know" : "Any specific requirements or questions?"}
                   className="resize-none"
                   {...field}
                 />
@@ -521,7 +529,7 @@ const BookingForm = ({ defaultPackage, onSuccess, confirmChecklist, contactPhone
           disabled={isSubmitting || (!isMobile && !agreeToTerms)}
           onClick={isMobile ? handleMobileSubmitClick : undefined}
         >
-          {isSubmitting ? "Sending..." : "Submit Booking Request"}
+          {isSubmitting ? "Sending..." : compact ? "Get My Quote" : "Submit Booking Request"}
         </Button>
       </form>
 
