@@ -120,12 +120,12 @@ const Hero = () => {
 
       <div className="container relative mx-auto grid flex-1 items-center gap-10 px-4 pb-16 pt-32 sm:pt-40 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-14 lg:px-8 lg:pb-20">
         {/* Left: the message */}
-        <div className="text-left">
+        <div className="flex flex-col items-center text-center">
           <a
             href={BUSINESS.googleMapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hero-fade group mb-6 inline-flex items-center gap-3 rounded-full bg-white/10 py-1.5 pl-2 pr-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-md transition-colors hover:bg-white/15 sm:gap-4 sm:py-2.5 sm:pl-3 sm:pr-6"
+            className="hero-fade group mb-7 inline-flex items-center gap-3 rounded-full bg-white/10 py-2 pl-2.5 pr-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-md transition-colors hover:bg-white/15 sm:gap-4 sm:py-2.5 sm:pl-3 sm:pr-6"
             style={delay("0.1s")}
             aria-label={`${GOOGLE_REVIEWS.rating.toFixed(1)} stars from ${GOOGLE_REVIEWS.count} Google reviews`}
           >
@@ -134,22 +134,22 @@ const Hero = () => {
             </span>
             <span className="text-left">
               <span className="flex items-center gap-2">
-                <span className="text-base font-semibold leading-none sm:text-lg">{GOOGLE_REVIEWS.rating.toFixed(1)}</span>
+                <span className="text-lg font-semibold leading-none sm:text-xl">{GOOGLE_REVIEWS.rating.toFixed(1)}</span>
                 <span className="flex gap-0.5" aria-hidden="true">
                   {[...Array(5)].map((_, i) => (
                     <Star key={i} className="h-3.5 w-3.5 fill-amber-400 text-amber-400 sm:h-4 sm:w-4" />
                   ))}
                 </span>
               </span>
-              <span className="mt-1 block text-[11px] text-white/70 sm:text-xs">{GOOGLE_REVIEWS.count} Google reviews</span>
+              <span className="mt-1 block text-xs text-white/75 sm:text-sm">{GOOGLE_REVIEWS.count} Google reviews</span>
             </span>
           </a>
 
           <h1 className="[text-shadow:0_2px_40px_rgba(0,0,0,0.5)]">
-            <span className="hero-line block text-4xl font-medium leading-[1.05] tracking-tighter sm:text-5xl sm:leading-[1.02] md:text-6xl">
+            <span className="hero-line block text-5xl font-medium leading-[1.05] tracking-tighter sm:text-6xl sm:leading-[1.02] md:text-7xl">
               <span style={delay("0.2s")}>Mobile Car Detailing</span>
             </span>{" "}
-            <span className="hero-line block text-4xl font-medium leading-[1.05] tracking-tighter sm:text-5xl sm:leading-[1.02] md:text-6xl">
+            <span className="hero-line block text-5xl font-medium leading-[1.05] tracking-tighter sm:text-6xl sm:leading-[1.02] md:text-7xl">
               <span className="hero-gleam" style={delay("0.32s")}>
                 in Ryde, NSW
               </span>
@@ -157,42 +157,42 @@ const Hero = () => {
           </h1>
 
           <p
-            className="hero-fade mt-5 inline-flex items-center gap-2 text-lg font-medium text-sky-300 [text-shadow:0_2px_20px_rgba(0,0,0,0.6)] sm:text-xl md:text-2xl"
+            className="hero-fade mt-6 inline-flex items-center gap-2 text-2xl font-medium text-sky-300 [text-shadow:0_2px_20px_rgba(0,0,0,0.6)] sm:text-3xl"
             style={delay("0.42s")}
           >
-            <MapPin className="h-5 w-5 md:h-6 md:w-6" aria-hidden="true" />
+            <MapPin className="h-6 w-6 sm:h-7 sm:w-7" aria-hidden="true" />
             We come to you
           </p>
 
-          <p className="hero-fade mt-4 max-w-xl text-base leading-normal text-white/80 sm:text-lg sm:leading-relaxed" style={delay("0.5s")}>
+          <p className="hero-fade mt-5 max-w-xl text-lg leading-normal text-white/90 sm:text-xl sm:leading-relaxed" style={delay("0.5s")}>
             Get a showroom shine at your home or office.
             <br />
             Trusted by Ryde locals for fast, professional, high-quality detailing.
           </p>
 
-          <div className="hero-fade mt-7" style={delay("0.58s")}>
-            <h2 className="text-[11px] font-medium uppercase tracking-[0.25em] text-sky-300 sm:text-xs">Why Choose Us</h2>
-            <ul className="mt-3 grid gap-x-8 gap-y-2 text-left sm:max-w-2xl sm:grid-cols-2 sm:gap-y-2.5">
+          <div className="hero-fade mt-8" style={delay("0.58s")}>
+            <h2 className="text-sm font-medium uppercase tracking-[0.25em] text-sky-300 sm:text-base">Why Choose Us</h2>
+            <ul className="mx-auto mt-4 grid w-fit gap-x-10 gap-y-3 text-left sm:grid-cols-2">
               {WHY_CHOOSE_US.map((item) => (
-                <li key={item} className="flex items-start gap-2.5 text-sm text-white/85 sm:text-[15px]">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-sky-300" strokeWidth={2.5} aria-hidden="true" />
+                <li key={item} className="flex items-start gap-3 text-base text-white/95 sm:text-lg">
+                  <Check className="mt-1 h-5 w-5 shrink-0 text-sky-300" strokeWidth={2.5} aria-hidden="true" />
                   {item}
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="hero-fade mt-8 flex flex-row flex-wrap items-center gap-3" style={delay("0.68s")}>
-            <Button size="lg" className="group h-11 gap-2 px-5 text-sm sm:h-12 sm:px-8 sm:text-base" asChild>
+          <div className="hero-fade mt-9 flex flex-row flex-wrap items-center justify-center gap-3" style={delay("0.68s")}>
+            <Button size="lg" className="group h-12 gap-2 px-6 text-base sm:h-14 sm:px-8 sm:text-lg" asChild>
               <a href={BUSINESS.phoneHref}>
-                <Phone className="h-4 w-4" />
+                <Phone className="h-5 w-5" />
                 Call {BUSINESS.phoneDisplay}
               </a>
             </Button>
             <Button
               size="lg"
               variant="outline"
-              className="h-11 border-white/30 bg-white/5 px-5 text-sm text-white backdrop-blur-sm hover:bg-white/15 hover:text-white sm:h-12 sm:px-8 sm:text-base"
+              className="h-12 border-white/30 bg-white/5 px-6 text-base text-white backdrop-blur-sm hover:bg-white/15 hover:text-white sm:h-14 sm:px-8 sm:text-lg"
               asChild
             >
               <Link to="/services">Explore Services</Link>
