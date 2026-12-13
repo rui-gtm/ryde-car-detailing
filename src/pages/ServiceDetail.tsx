@@ -15,7 +15,8 @@ import { SERVICES, ALL_SERVICES, serviceSlug, serviceHref } from "@/data/service
 import { BUSINESS } from "@/data/business";
 import SectionHeading from "@/components/SectionHeading";
 import CeramicMedia from "@/components/CeramicMedia";
-import CeramicPricing from "@/components/CeramicPricing";
+import CeramicHero from "@/components/ceramic/CeramicHero";
+import { CeramicBenefits, CeramicProcess, CeramicGuide, CeramicAftercare } from "@/components/ceramic/CeramicSections";
 import CeramicOptions from "@/components/CeramicOptions";
 import foamPhoto from "@/assets/exterior-foam.webp";
 import headlightPhoto from "@/assets/headlight-before-after.webp";
@@ -57,18 +58,19 @@ const ServiceDetail = () => {
       breadcrumbs={breadcrumbs}
       hero={!isCeramic}
     >
-      {isCeramic ? (
-        // The ceramic page opens straight on the price; the heading is kept for screen readers and search.
-        <h1 className="sr-only">{service.title}</h1>
-      ) : (
-        <PageHero title={service.title} description={service.description} />
-      )}
+      {!isCeramic && <PageHero title={service.title} description={service.description} />}
 
       {isCeramic ? (
+        // The ceramic page is its own long-form page: hero with a quote form, the basics, the process,
+        // the options, the media, aftercare, then the shared FAQ and CTA below.
         <>
-          <CeramicPricing service={service} />
+          <CeramicHero packageValue={service.packageValue} />
+          <CeramicBenefits />
+          <CeramicProcess />
           <CeramicOptions packageValue={service.packageValue} />
+          <CeramicGuide packageValue={service.packageValue} />
           <CeramicMedia />
+          <CeramicAftercare />
         </>
       ) : (
         <>
@@ -154,7 +156,7 @@ const ServiceDetail = () => {
               <Card className="h-full border-white/20 bg-[hsl(214_45%_13%/0.95)] text-white">
                 <CardContent className="p-8">
                   <p className="text-sm uppercase tracking-wider text-white/60">Starting from</p>
-                  <p className="mt-1 mb-3 text-6xl font-semibold tracking-tight">${service.price}</p>
+                  <p className="mt-1 mb-3 text-6xl font-semibold tracking-tight">{service.price == null ? "Quoted" : `$${service.price}`}</p>
                   <p className="text-base text-white/70 mb-8">
                     Final price depends on vehicle size and condition.
                   </p>
@@ -225,7 +227,7 @@ const ServiceDetail = () => {
         }
       />
 
-      <HowItWorks tone={hasInclusions ? "plain" : "muted"} />
+      {!isCeramic && <HowItWorks tone={hasInclusions ? "plain" : "muted"} />}
 
       <FAQ
         tone={hasInclusions ? "muted" : "plain"}
@@ -235,7 +237,8 @@ const ServiceDetail = () => {
       <CTA
         heading={`Ready to book your ${service.title}?`}
         bookHref={`/book?package=${service.packageValue}`}
-        bookLabel={`Book ${service.title} Today`}
+        bookLabel={isCeramic ? "Get a Ceramic Coating Quote" : `Book ${service.title} Today`}
+        description={isCeramic ? "Quoted per car, finished at your home or workplace. Send us your car's details and we'll confirm the price before you book." : undefined}
       />
     </PageShell>
   );

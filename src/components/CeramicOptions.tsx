@@ -31,14 +31,14 @@ const CeramicOptions = ({ packageValue }: { packageValue: string }) => (
                 <span className="text-7xl font-light leading-none tracking-tight text-white">{option.years}</span>
                 <span className="text-lg text-white/55">years</span>
               </p>
-              <p className="mt-4 text-sm tracking-wide text-white/55">{option.product}</p>
-              <p className="mt-6 flex-1 text-base leading-relaxed text-white/75">{option.summary}</p>
+              <p className="mt-4 text-base tracking-wide text-white/60">{option.product}</p>
+              <p className="mt-6 flex-1 text-lg leading-relaxed text-white/80">{option.summary}</p>
             </div>
           ))}
         </div>
 
         <div className="flex flex-col gap-6 border-t border-white/10 px-8 py-6 md:flex-row md:items-center md:justify-between lg:px-10">
-          <p className="max-w-2xl text-sm leading-relaxed text-white/60">
+          <p className="max-w-2xl text-base leading-relaxed text-white/65">
             Quoted per car. The options above are a guide: final price depends on the size and condition of your
             car, and we'll confirm the right option when you get in touch.
           </p>

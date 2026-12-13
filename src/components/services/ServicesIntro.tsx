@@ -6,7 +6,7 @@ const POINTS = [
   "Hand washing only — never automatic brushes",
   "Wheels and tyres included in every service",
   "3 month ceramic sealant included with Ryde's Exterior Special and the Full Detail",
-  "Prices fixed by package, not quoted on arrival",
+  "Clear starting prices, and ceramic coating quoted per car before you book",
 ];
 
 // The /services page's "Overview" block — sits directly under the page hero

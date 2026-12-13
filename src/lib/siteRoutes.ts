@@ -65,7 +65,7 @@ export const STATIC_ROUTES: SiteRoute[] = [
 export const SERVICE_ROUTES: SiteRoute[] = ALL_SERVICES.map((s) => ({
   path: serviceHref(s.id),
   title: `${s.title} in Ryde NSW | ${BUSINESS.name}`,
-  description: `${s.description} From $${s.price} (${s.duration.toLowerCase()}), done at your home or workplace across Ryde NSW.`,
+  description: `${s.description} ${s.price == null ? "Quoted per car" : `From $${s.price}`} (${s.duration.toLowerCase()}), done at your home or workplace across Ryde NSW.`,
 }));
 
 export const SUBURB_ROUTES: SiteRoute[] = SUBURBS.map((s) => ({

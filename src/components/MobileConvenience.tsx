@@ -11,7 +11,7 @@ export const points = [
   {
     icon: DollarSign,
     title: "Priced up front",
-    description: `Every package has a clear starting price. No outcall fee in the Green Zone, $${RED_ZONE_OUTCALL_FEE} in the Red Zone, and any extra charge for your car's condition is agreed before work starts.`,
+    description: `Our detail packages have a clear starting price, and ceramic coating is quoted per car. No outcall fee in the Green Zone, $${RED_ZONE_OUTCALL_FEE} in the Red Zone, and any extra charge for your car's condition is agreed before work starts.`,
   },
   {
     icon: MapPin,

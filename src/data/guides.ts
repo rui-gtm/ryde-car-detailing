@@ -7,7 +7,7 @@
 // non-generic, but intentionally not vendor-specific technical claims (e.g.
 // ceramic coating chemistry) that would need the business's sign-off.
 import { slugify } from "@/lib/slug";
-import { SERVICES } from "./services";
+import { SERVICES, priceText } from "./services";
 import { BUSINESS, AREA_SERVED_TEXT } from "./business";
 
 export type GuideSection = {
@@ -68,7 +68,7 @@ const raw: (Omit<Guide, "slug" | "published" | "updated"> & Partial<Pick<Guide, 
     sections: [
       {
         heading: "Our starting prices",
-        paragraphs: SERVICES.map((s) => `${s.title} — from $${s.price} (${s.duration}). ${s.bestFor}`),
+        paragraphs: SERVICES.map((s) => `${s.title} — ${priceText(s)} (${s.duration}). ${s.bestFor}`),
       },
       {
         heading: "What can change the price",

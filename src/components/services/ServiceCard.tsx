@@ -81,11 +81,20 @@ const ServiceCard = ({
 
         <div className="mt-6 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="flex items-baseline gap-2">
-              <span className={`text-base ${isPopular ? "text-white/70" : "text-muted-foreground"}`}>From</span>{" "}
-              <span className="text-6xl font-bold leading-none tracking-tight">${service.price}</span>
-            </p>
-            <p className={`mt-2 text-sm ${isPopular ? "text-white/60" : "text-muted-foreground"}`}>per service</p>
+            {service.price == null ? (
+              <>
+                <p className="text-4xl font-bold leading-none tracking-tight">Quoted</p>
+                <p className={`mt-2 text-sm ${isPopular ? "text-white/60" : "text-muted-foreground"}`}>per car</p>
+              </>
+            ) : (
+              <>
+                <p className="flex items-baseline gap-2">
+                  <span className={`text-base ${isPopular ? "text-white/70" : "text-muted-foreground"}`}>From</span>{" "}
+                  <span className="text-6xl font-bold leading-none tracking-tight">${service.price}</span>
+                </p>
+                <p className={`mt-2 text-sm ${isPopular ? "text-white/60" : "text-muted-foreground"}`}>per service</p>
+              </>
+            )}
           </div>
           <span className="mb-1 inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-sm text-white">
             <Clock className="h-3.5 w-3.5" />
@@ -94,7 +103,7 @@ const ServiceCard = ({
         </div>
 
         <Button size="lg" className="mt-6 h-12 w-full text-base" asChild>
-          <Link to={`/book?package=${service.packageValue}`}>Book now</Link>
+          <Link to={`/book?package=${service.packageValue}`}>{service.price == null ? "Get a quote" : "Book now"}</Link>
         </Button>
 
         <ul className={`mt-8 flex-1 space-y-4 border-t pt-8 ${isPopular ? "border-white/20" : "border-border"}`}>

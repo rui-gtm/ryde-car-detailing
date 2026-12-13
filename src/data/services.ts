@@ -5,6 +5,7 @@
 import { slugify as slugifyBase } from "@/lib/slug";
 import type { Faq } from "@/data/faqs";
 import { EXTRA_SERVICES } from "@/data/extraServices";
+import { CERAMIC_FAQS } from "@/data/ceramicContent";
 
 // The full detail used to be called "Premium Full Detail". It was renamed, but
 // the id — and therefore the URL (/services/premium-full-detail) and the
@@ -23,7 +24,8 @@ export type ServicePackage = {
   packageValue: string;
   serviceType: string;
   description: string;
-  price: number;
+  // Starting price in AUD, or null when the service is quoted per car (Ceramic Coating).
+  price: number | null;
   features: string[];
   // Typical time on site — confirmed with the business (2026-10-26).
   duration: string;
@@ -138,7 +140,7 @@ const raw: Omit<ServicePackage, "id">[] = [
     packageValue: "ceramic",
     serviceType: "Mobile car detailing",
     description: "Elite paint protection with a superior gloss finish.",
-    price: 699,
+    price: null,
     duration: "Half a day",
     bestFor: "Owners who want long-term paint protection and a showroom-gloss finish that lasts.",
     features: [
@@ -164,20 +166,7 @@ const raw: Omit<ServicePackage, "id">[] = [
       },
     ],
     recommendedExtras: ["Step 1 Paint Correction", "Step 2 Paint Correction", "Headlight Restoration"],
-    faqs: [
-      {
-        q: "How long does Ceramic Coating protection last?",
-        a: "There are 3, 5, 7 and 10 year options, depending on how long you want the coating to last. Get in touch and we will help you choose the right one for your car.",
-      },
-      {
-        q: "How long does the Ceramic Coating service take?",
-        a: "It's a half-day service, since it includes full paint decontamination and surface prep before coating.",
-      },
-      {
-        q: "Does ceramic coating make the car easier to keep clean?",
-        a: "Yes — the hydrophobic finish makes water and dirt bead off, so washes between details are quicker.",
-      },
-    ],
+    faqs: CERAMIC_FAQS,
   },
 ];
 
@@ -229,3 +218,6 @@ export const ALL_SERVICES: ServicePackage[] = [...SERVICES, ...RESTORATION_SERVI
 // different files. Now there's one function to import instead.
 export const serviceSlug = (id: string) => id.replace(/^service-/, "");
 export const serviceHref = (id: string) => `/services/${serviceSlug(id)}`;
+
+/** "from $150", or "quoted per car" for services that have no fixed starting price. */
+export const priceText = (s: ServicePackage) => (s.price == null ? "quoted per car" : `from $${s.price}`);

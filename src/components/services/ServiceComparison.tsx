@@ -69,7 +69,7 @@ const ServiceComparison = () => {
                 <td className="p-4 text-foreground font-medium">From</td>
                 {SERVICES.map((s) => (
                   <td key={s.id} className="p-4 text-center font-bold text-foreground">
-                    ${s.price}
+                    {s.price == null ? "Quoted per car" : `$${s.price}`}
                   </td>
                 ))}
               </tr>
