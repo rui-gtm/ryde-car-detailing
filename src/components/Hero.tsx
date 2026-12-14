@@ -163,7 +163,7 @@ const Hero = () => {
             style={delay("0.42s")}
           >
             <MapPin className="h-6 w-6 sm:h-7 sm:w-7" aria-hidden="true" />
-            We come to you
+            We Come to You
           </p>
 
           <p className="hero-fade mt-5 max-w-xl text-lg leading-normal text-white/90 sm:text-xl sm:leading-relaxed" style={delay("0.5s")}>
