@@ -5,6 +5,7 @@ import { Menu, X, ChevronDown, ArrowUpRight, Instagram } from "lucide-react";
 import logo from "@/assets/logo-new.webp";
 import { SERVICES, RESTORATION_SERVICES, serviceHref } from "@/data/services";
 import { BUSINESS } from "@/data/business";
+import TopBar from "@/components/TopBar";
 
 // Minimal nav: logo, three links, one button — shown from lg (1024px) up;
 // phones and tablets get the full-screen menu. Areas, Guides and Terms stay
@@ -78,10 +79,9 @@ const Header = ({ heroOverlay }: { heroOverlay?: boolean }) => {
 
   return (
     <>
+      <TopBar />
       <header
-        className={`fixed left-0 right-0 z-[60] border-b transition-[top,background-color,border-color] duration-300 ${
-          location.pathname === "/" && !isScrolled && !menuOpen ? "top-11 sm:top-12" : "top-0"
-        } ${
+        className={`fixed left-0 right-0 top-11 z-[60] border-b transition-colors duration-300 sm:top-12 ${
           overHero || menuOpen
             ? "border-transparent bg-transparent"
             : "border-white/10 bg-ink/80 backdrop-blur"
@@ -174,7 +174,7 @@ const Header = ({ heroOverlay }: { heroOverlay?: boolean }) => {
 
       {/* Full-screen mobile menu */}
       <div
-        className={`fixed inset-0 z-[55] flex flex-col bg-ink px-6 pb-10 pt-24 text-white transition-all duration-500 ease-out lg:hidden ${
+        className={`fixed inset-0 z-[55] flex flex-col bg-ink px-6 pb-10 pt-[8.75rem] text-white transition-all duration-500 ease-out lg:hidden ${
           menuOpen ? "visible opacity-100" : "invisible opacity-0"
         }`}
         aria-hidden={!menuOpen}

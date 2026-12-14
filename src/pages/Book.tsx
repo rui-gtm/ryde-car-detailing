@@ -28,7 +28,7 @@ const Book = () => {
     <div className="min-h-screen flex flex-col">
       <JsonLd data={buildPageSchema("/book", "Book Your Detail | Ryde Car Detailing")} />
       <Header heroOverlay={false} />
-      <main className="flex-1 pt-16 lg:pt-20">
+      <main className="flex-1 pt-36 lg:pt-44">
         <section className="py-12 md:py-16">
           <div className="container mx-auto px-4 lg:px-8">
             <div className="max-w-2xl mb-10 md:mb-14">

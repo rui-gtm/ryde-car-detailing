@@ -38,7 +38,7 @@ const PageShell = ({
       <div className="min-h-screen flex flex-col">
         <JsonLd data={schema} />
         <Header heroOverlay={hero} />
-        <main className={`flex-1 ${hero ? "" : "pt-16 lg:pt-20"}`}>
+        <main className={`flex-1 ${hero ? "" : "pt-28 lg:pt-32"}`}>
           {!hero && <Breadcrumbs items={breadcrumbs} />}
           {children}
         </main>

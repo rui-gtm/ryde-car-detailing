@@ -95,28 +95,6 @@ const Hero = () => {
 
       <div className="hero-glow pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-ink/85 via-ink/45 to-transparent" aria-hidden="true" />
-      {/* Top strip: the phone number and a nudge to the form */}
-      <div className="absolute inset-x-0 top-0 z-[55] flex h-11 items-center justify-center bg-sky-800 px-4 text-center text-sm font-medium text-white sm:h-12 sm:text-lg">
-        <p>
-        <span className="max-sm:hidden">Sydney Ceramic Coating &amp; Detailing. </span>Call{" "}
-        <a href={BUSINESS.phoneHref} className="text-base font-bold underline underline-offset-2 sm:text-xl">
-          {BUSINESS.phoneDisplay}
-        </a>{" "}
-        or{" "}
-        <a
-          href="#booking"
-          onClick={(e) => {
-            e.preventDefault();
-            document.getElementById("booking")?.scrollIntoView({ behavior: "smooth", block: "center" });
-          }}
-          className="font-semibold underline underline-offset-2"
-        >
-          fill in the form
-        </a>{" "}
-        today.
-        </p>
-      </div>
-
       {/* Darker on the left, where the text sits */}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink/75 via-ink/35 to-ink/10 max-lg:hidden" aria-hidden="true" />
 

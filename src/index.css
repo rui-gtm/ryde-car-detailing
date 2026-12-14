@@ -45,6 +45,10 @@
 }
 
 @layer base {
+  html {
+    scroll-padding-top: 2.75rem;
+  }
+
   :root {
     /* Three colours only: black-navy, the logo blue, and white.
        The page background is a gradient from the first to the second. */
