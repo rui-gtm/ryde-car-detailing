@@ -61,6 +61,9 @@ const businessIdentityNode = () => ({
   description: BUSINESS.description,
   url: `${SITE_URL}/`,
   telephone: BUSINESS.phoneE164,
+  // Who runs it: the sole trader and ABN shown in the footer of every page.
+  founder: { "@type": "Person", name: BUSINESS.ownerName },
+  taxID: BUSINESS.abn,
   priceRange: "$$",
   image: BUSINESS.ogImageUrl,
   logo: BUSINESS.logoUrl,
@@ -77,6 +80,14 @@ const businessIdentityNode = () => ({
   },
   areaServed: areaServedNodes,
 });
+
+// Price fields for a service's Offer. Quoted services (Ceramic Coating) have no fixed price, so they declare
+// neither a price nor a currency: a currency on its own means nothing and validators flag it.
+const priceFields = (s: ServicePackage) =>
+  s.price == null ? {} : { priceCurrency: "AUD", price: String(s.price) };
+
+// A service's old name (e.g. Basic Exterior Wash), so old mentions still match the same service.
+const alternateNameField = (s: ServicePackage) => (s.formerName ? { alternateName: s.formerName } : {});
 
 // Homepage version: adds the rating, reviews and price list shown on that page.
 const localBusinessNode = () => ({
@@ -95,8 +106,7 @@ const localBusinessNode = () => ({
       "@type": "Offer",
       name: s.title,
       description: s.description,
-      priceCurrency: "AUD",
-      price: String(s.price),
+      ...priceFields(s),
       url: `${SITE_URL}${serviceHref(s.id)}`,
     })),
   },
@@ -108,13 +118,13 @@ const coreServiceNodes = () =>
     "@type": "Service",
     "@id": `${SITE_URL}/#${s.id}`,
     name: s.title,
+    ...alternateNameField(s),
     serviceType: s.serviceType,
     provider: { "@id": `${SITE_URL}/#localbusiness` },
     areaServed: areaServedNodes,
     offers: {
       "@type": "Offer",
-      priceCurrency: "AUD",
-      price: String(s.price),
+      ...priceFields(s),
       url: `${SITE_URL}${serviceHref(s.id)}`,
     },
   }));
@@ -201,14 +211,14 @@ export const buildServicePageSchema = (service: ServicePackage, url: string, pag
       "@type": "Service",
       "@id": `${SITE_URL}/#${service.id}`,
       name: service.title,
+      ...alternateNameField(service),
       serviceType: service.serviceType,
       description: service.description,
       provider: { "@id": `${SITE_URL}/#localbusiness` },
       areaServed: areaServedNodes,
       offers: {
         "@type": "Offer",
-        priceCurrency: "AUD",
-        price: String(service.price),
+        ...priceFields(service),
         url: `${SITE_URL}${url}`,
       },
     },

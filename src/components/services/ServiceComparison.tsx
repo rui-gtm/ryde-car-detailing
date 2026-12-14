@@ -8,6 +8,8 @@ import SectionHeading from "@/components/SectionHeading";
 const ROWS: { label: string; included: boolean[] }[] = [
   { label: "Hand contact exterior wash", included: [true, true, true] },
   { label: "Wheel & tyre cleanse", included: [true, true, false] },
+  { label: "Clay bar treatment", included: [true, false, false] },
+  { label: "3 month ceramic sealant", included: [true, true, false] },
   { label: "Streak-free windows", included: [true, true, false] },
   { label: "Full interior vacuum", included: [false, true, false] },
   { label: "Interior scrub & stain removal", included: [false, true, false] },
@@ -26,7 +28,7 @@ const ServiceComparison = () => {
           description="See exactly what is included before you book."
         />
 
-        <div className="overflow-x-auto bg-white/[0.04] rounded-xl border border-border">
+        <div className="overflow-x-auto bg-panel/90 rounded-xl border border-border">
           <table className="w-full min-w-[640px] text-sm">
             <caption className="sr-only">Comparison of our detailing services</caption>
             <thead>
@@ -68,7 +70,7 @@ const ServiceComparison = () => {
                 <td className="p-4 text-foreground font-medium">From</td>
                 {SERVICES.map((s) => (
                   <td key={s.id} className="p-4 text-center font-bold text-foreground">
-                    ${s.price}
+                    {s.price == null ? "Quoted per car" : `$${s.price}`}
                   </td>
                 ))}
               </tr>

@@ -6,7 +6,7 @@ import type { Crumb } from "@/lib/schema";
 // both here and to the matching schema builder in src/lib/schema.ts, so the
 // visible trail and the BreadcrumbList structured data can never disagree.
 const Breadcrumbs = ({ items, onDark = false }: { items: Crumb[]; onDark?: boolean }) => (
-  <nav aria-label="Breadcrumb" className={onDark ? "" : "bg-white/[0.04]"}>
+  <nav aria-label="Breadcrumb" className={onDark ? "" : "bg-panel/90"}>
     <div className={onDark ? "" : "container mx-auto px-4 lg:px-8 py-3"}>
       <ol className={`flex flex-wrap items-center gap-1.5 text-sm ${onDark ? "text-white/60" : "text-muted-foreground"}`}>
         {items.map((item, i) => {

@@ -3,8 +3,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { Link } from "react-router-dom";
-import { format } from "date-fns";
-import { CalendarIcon, CheckCircle2, Phone } from "lucide-react";
+import { CheckCircle2, Phone } from "lucide-react";
 import { trackEvent } from "@/AppRoutes";
 import {
   Form,
@@ -25,8 +24,6 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Button } from "@/components/ui/button";
-import { Calendar } from "@/components/ui/calendar";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import {
   Dialog,
   DialogContent,
@@ -52,17 +49,6 @@ const QUOTE_API_URL = (() => {
     );
   }
   return fallback;
-})();
-
-const TIME_OPTIONS = (() => {
-  const options: string[] = [];
-  for (let minutes = 6 * 60; minutes < 24 * 60; minutes += 30) {
-    const hours = Math.floor(minutes / 60);
-    const mins = minutes % 60;
-    options.push(`${String(hours).padStart(2, "0")}:${String(mins).padStart(2, "0")}`);
-  }
-  options.push("00:00");
-  return options;
 })();
 
 const formSchema = z
@@ -92,12 +78,6 @@ const formSchema = z
       .trim()
       .optional()
       .refine((value) => !value || /^\d{4}$/.test(value), "Please enter a valid year"),
-    date: z.date().optional(),
-    time: z.string().trim().optional(),
-    address: z
-      .string()
-      .max(200, "Address cannot exceed 200 characters")
-      .optional(),
     message: z
       .string()
       .max(2000, "Message cannot exceed 2000 characters")
@@ -146,9 +126,11 @@ interface BookingFormProps {
   onSuccess?: () => void;
   confirmChecklist?: ChecklistItem[];
   contactPhone?: ContactPhone;
+  /** Short version for the hero: name, phone, email, service and a message. Same schema, same API. */
+  compact?: boolean;
 }
 
-const BookingForm = ({ defaultPackage, onSuccess, confirmChecklist, contactPhone }: BookingFormProps) => {
+const BookingForm = ({ defaultPackage, onSuccess, confirmChecklist, contactPhone, compact }: BookingFormProps) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showConfirmDialog, setShowConfirmDialog] = useState(false);
   const { toast } = useToast();
@@ -162,9 +144,6 @@ const BookingForm = ({ defaultPackage, onSuccess, confirmChecklist, contactPhone
     package: defaultPackage ?? "",
     carModel: "",
     year: "",
-    date: undefined,
-    time: "",
-    address: "",
     message: "",
     agreeToTerms: false,
   };
@@ -178,10 +157,12 @@ const BookingForm = ({ defaultPackage, onSuccess, confirmChecklist, contactPhone
 
   const agreeToTerms = form.watch("agreeToTerms");
 
-  // Pre-select the package from ?package= once Book.tsx knows it (after
-  // mount), unless one is already chosen (e.g. restored from the draft).
+  // Pre-select the package from ?package= (once Book.tsx knows it, after mount) or from the page the form
+  // is on (the ceramic page). The page's package wins over one restored from the draft: the draft is shared
+  // by every form on the site, so it may hold a package chosen on another page. The customer can still
+  // change it afterwards.
   useEffect(() => {
-    if (defaultPackage && !form.getValues("package")) form.setValue("package", defaultPackage);
+    if (defaultPackage) form.setValue("package", defaultPackage);
   }, [defaultPackage, form]);
 
   useEffect(() => {
@@ -195,17 +176,11 @@ const BookingForm = ({ defaultPackage, onSuccess, confirmChecklist, contactPhone
     try {
       setIsSubmitting(true);
 
-      const { agreeToTerms, date, ...rest } = values;
-      const payload = {
-        ...rest,
-        date: date ? format(date, "yyyy-MM-dd") : "",
-      };
+      const { agreeToTerms, ...payload } = values;
 
       trackEvent("booking_submit", {
         package: values.package || "unspecified",
         vehicle_type: values.vehicleType || "unspecified",
-        has_date: !!values.date,
-        has_time: !!values.time,
       });
 
       const response = await fetch(QUOTE_API_URL, {
@@ -257,9 +232,6 @@ const BookingForm = ({ defaultPackage, onSuccess, confirmChecklist, contactPhone
       "package",
       "carModel",
       "year",
-      "date",
-      "time",
-      "address",
       "message",
     ]);
     if (isValid) {
@@ -274,7 +246,8 @@ const BookingForm = ({ defaultPackage, onSuccess, confirmChecklist, contactPhone
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+      <form onSubmit={form.handleSubmit(onSubmit)} className="booking-form space-y-5">
+        {!compact && <p className="booking-group">Your details</p>}
         <FormField
           control={form.control}
           name="name"
@@ -316,7 +289,9 @@ const BookingForm = ({ defaultPackage, onSuccess, confirmChecklist, contactPhone
             )}
           />
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {!compact && <p className="booking-group">Your vehicle</p>}
+        <div className={cn("grid grid-cols-1 gap-4", !compact && "sm:grid-cols-2")}>
+          {!compact && (
           <FormField
             control={form.control}
             name="vehicleType"
@@ -341,6 +316,7 @@ const BookingForm = ({ defaultPackage, onSuccess, confirmChecklist, contactPhone
               </FormItem>
             )}
           />
+          )}
           <FormField
             control={form.control}
             name="package"
@@ -354,7 +330,7 @@ const BookingForm = ({ defaultPackage, onSuccess, confirmChecklist, contactPhone
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
-                    <SelectItem value="basic">Basic Exterior Wash</SelectItem>
+                    <SelectItem value="basic">Ryde's Exterior Special</SelectItem>
                     <SelectItem value="premium">Full Detail</SelectItem>
                     <SelectItem value="ceramic">Ceramic Coating</SelectItem>
                     <SelectItem value="headlight">Headlight Restoration</SelectItem>
@@ -365,6 +341,8 @@ const BookingForm = ({ defaultPackage, onSuccess, confirmChecklist, contactPhone
             )}
           />
         </div>
+        {!compact && (
+          <>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <FormField
             control={form.control}
@@ -393,94 +371,17 @@ const BookingForm = ({ defaultPackage, onSuccess, confirmChecklist, contactPhone
             )}
           />
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <FormField
-            control={form.control}
-            name="date"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Preferred Date</FormLabel>
-                <Popover>
-                  <PopoverTrigger asChild>
-                    <FormControl>
-                      <Button
-                        type="button"
-                        variant="outline"
-                        className={cn(
-                          "w-full pl-3 text-left font-normal",
-                          !field.value && "text-muted-foreground",
-                        )}
-                      >
-                        {field.value ? format(field.value, "PPP") : <span>Pick a date</span>}
-                        <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
-                      </Button>
-                    </FormControl>
-                  </PopoverTrigger>
-                  <PopoverContent className="w-auto p-0" align="start">
-                    <Calendar
-                      mode="single"
-                      selected={field.value}
-                      onSelect={field.onChange}
-                      disabled={(date) => date < new Date(new Date().setHours(0, 0, 0, 0))}
-                      initialFocus
-                    />
-                  </PopoverContent>
-                </Popover>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-          <FormField
-            control={form.control}
-            name="time"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Preferred Time</FormLabel>
-                <Select onValueChange={field.onChange} value={field.value}>
-                  <FormControl>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Select time" />
-                    </SelectTrigger>
-                  </FormControl>
-                  <SelectContent className="max-h-60">
-                    {TIME_OPTIONS.map((time) => (
-                      <SelectItem key={time} value={time}>
-                        {time}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-        </div>
-        <FormField
-          control={form.control}
-          name="address"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Your Address</FormLabel>
-              <FormControl>
-                <Textarea
-                  placeholder="address where the service will be performed"
-                  className="resize-none"
-                  {...field}
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+          </>
+        )}
         <FormField
           control={form.control}
           name="message"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Additional Details</FormLabel>
+              <FormLabel>{compact ? "Car and Details" : "Additional Details"}</FormLabel>
               <FormControl>
                 <Textarea
-                  placeholder="Any specific requirements or questions?"
+                  placeholder={compact ? "Car make and model, suburb, anything we should know" : "Any specific requirements or questions?"}
                   className="resize-none"
                   {...field}
                 />
@@ -514,11 +415,11 @@ const BookingForm = ({ defaultPackage, onSuccess, confirmChecklist, contactPhone
         )}
         <Button
           type={isMobile ? "button" : "submit"}
-          className="w-full"
+          className="h-14 w-full text-base"
           disabled={isSubmitting || (!isMobile && !agreeToTerms)}
           onClick={isMobile ? handleMobileSubmitClick : undefined}
         >
-          {isSubmitting ? "Sending..." : "Submit Booking Request"}
+          {isSubmitting ? "Sending..." : compact ? "Get My Quote" : "Submit Booking Request"}
         </Button>
       </form>
 

@@ -67,9 +67,6 @@ const Footer = () => {
             <Link to="/guides" className={linkClass}>
               Guides
             </Link>
-            <Link to="/about" className={linkClass}>
-              About
-            </Link>
             <Link to="/book" className={linkClass}>
               Contact
             </Link>
@@ -95,9 +92,14 @@ const Footer = () => {
         </div>
 
         <div className="mt-12 flex flex-col-reverse items-center gap-3 border-t border-white/10 pt-6 md:flex-row md:justify-between">
-          <p className="text-sm text-white/50">
-            © {new Date().getFullYear()} {BUSINESS.name}. All rights reserved.
-          </p>
+          <div className="space-y-1 text-center text-sm text-white/50 md:text-left">
+            <p>
+              © {new Date().getFullYear()} {BUSINESS.name}. All rights reserved.
+            </p>
+            <p>
+              {BUSINESS.legalName} · ABN {BUSINESS.abn}
+            </p>
+          </div>
           <Link to="/terms" className={linkClass}>
             Terms & Conditions
           </Link>

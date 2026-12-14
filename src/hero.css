@@ -143,7 +143,10 @@
   mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
 }
 
-/* A short, low blue fade at the very bottom — the colour the services section starts with. */
-.hero-glow {
-  background: linear-gradient(to top, hsl(214 80% 18%) 0%, hsl(214 80% 18% / 0.4) 12%, transparent 30%);
+/* The hero's background layers dissolve into the page backdrop at the bottom edge, so there is no hard
+   seam under it. Only the backdrop is masked: masking the whole .hero section also faded the quote form
+   (its submit button sits in the bottom 20% of the hero on phones). */
+.hero-backdrop {
+  -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
 }

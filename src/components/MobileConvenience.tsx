@@ -11,7 +11,7 @@ export const points = [
   {
     icon: DollarSign,
     title: "Priced up front",
-    description: `Every package has a clear starting price. No outcall fee in the Green Zone, $${RED_ZONE_OUTCALL_FEE} in the Red Zone, and any extra charge for your car's condition is agreed before work starts.`,
+    description: `Our detail packages have a clear starting price, and ceramic coating is quoted per car. No outcall fee in the Green Zone, $${RED_ZONE_OUTCALL_FEE} in the Red Zone, and any extra charge for your car's condition is agreed before work starts.`,
   },
   {
     icon: MapPin,
@@ -35,7 +35,7 @@ const MobileConvenience = ({
       <SectionHeading eyebrow="Mobile" title={heading} description={subheading} />
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {points.map((point) => (
-          <div key={point.title} className="rounded-xl border border-border bg-white/[0.06] p-8">
+          <div key={point.title} className="rounded-2xl border border-border bg-panel/90 p-8">
             <point.icon className="w-8 h-8 text-primary mb-4" strokeWidth={1.5} />
             <h3 className="font-semibold text-foreground mb-1">{point.title}</h3>
             <p className="text-sm text-muted-foreground leading-relaxed">{point.description}</p>

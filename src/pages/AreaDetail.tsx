@@ -56,7 +56,7 @@ const AreaDetail = () => {
                   <Link
                     key={s.slug}
                     to={`/areas/${s.slug}`}
-                    className="px-5 py-2.5 bg-white/[0.06] rounded-full border border-border hover:border-foreground/40 text-base font-medium text-foreground transition-colors"
+                    className="px-5 py-2.5 bg-panel/90 rounded-full border border-border hover:border-foreground/40 text-base font-medium text-foreground transition-colors"
                   >
                     {s.name}
                   </Link>

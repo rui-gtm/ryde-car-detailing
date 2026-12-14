@@ -28,7 +28,7 @@ const ServicesOverview = () => {
     >
       <PageHero
         title={`Mobile car detailing services in ${BUSINESS.address.addressLocality}`}
-        description={`Every service is priced up front and comes to you, home, apartment car park or workplace, anywhere across ${BUSINESS.address.addressLocality} and nearby suburbs.`}
+        description={`Every service comes to you, home, apartment car park or workplace, anywhere across ${BUSINESS.address.addressLocality} and nearby suburbs.`}
       >
         <div className="flex flex-col sm:flex-row gap-3">
           <Button size="lg" asChild>
@@ -39,7 +39,7 @@ const ServicesOverview = () => {
       <ServicesIntro />
       <Services
         heading="What each service covers"
-        subheading="Every service is available across Ryde and nearby suburbs, priced up front."
+        subheading="Every service is available across Ryde and nearby suburbs, with clear pricing."
         variant="detailed"
         sectionId="four-services"
         tone="muted"
@@ -51,10 +51,10 @@ const ServicesOverview = () => {
         tone="muted"
         services={RESTORATION_SERVICES}
       />
-      <ExtraServices />
       <ServiceComparison />
       <HowItWorks tone="plain" />
       <FAQ tone="muted" />
+      <ExtraServices />
       <CTA />
     </PageShell>
   );

@@ -5,12 +5,16 @@
 import { slugify as slugifyBase } from "@/lib/slug";
 import type { Faq } from "@/data/faqs";
 import { EXTRA_SERVICES } from "@/data/extraServices";
+import { CERAMIC_FAQS } from "@/data/ceramicContent";
+import { BUSINESS } from "@/data/business";
 
 // The full detail used to be called "Premium Full Detail". It was renamed, but
 // the id — and therefore the URL (/services/premium-full-detail) and the
 // schema @id — deliberately keeps the old slug (decided 2026-10-26).
 const LEGACY_SLUGS: Record<string, string> = {
   "Full Detail": "Premium Full Detail",
+  // Renamed from "Basic Exterior Wash"; the URL (/services/basic-exterior-wash) stays the same.
+  "Ryde's Exterior Special": "Basic Exterior Wash",
 };
 
 const slugify = (title: string) => `service-${slugifyBase(LEGACY_SLUGS[title] ?? title)}`;
@@ -21,7 +25,8 @@ export type ServicePackage = {
   packageValue: string;
   serviceType: string;
   description: string;
-  price: number;
+  // Starting price in AUD, or null when the service is quoted per car (Ceramic Coating).
+  price: number | null;
   features: string[];
   // Typical time on site — confirmed with the business (2026-10-26).
   duration: string;
@@ -34,39 +39,51 @@ export type ServicePackage = {
   // Optional two-column breakdown of `features` for the per-service detail
   // page's Inclusions section — only worth showing for packages that combine
   // distinct categories of work (e.g. interior + exterior). Single-focus
-  // packages (Basic Exterior Wash) omit this and the
+  // packages (Ryde's Exterior Special) omit this and the
   // Inclusions section doesn't render at all for them.
   inclusionGroups?: { label: string; items: string[] }[];
   // Extra Services (src/data/extraServices.ts) commonly booked alongside this
   // package — shown next to the price card on the per-service detail page.
   recommendedExtras: (typeof EXTRA_SERVICES)[number]["label"][];
+  // The name this service used to have (from LEGACY_SLUGS), declared as the schema `alternateName` so
+  // search engines and AI assistants can match old mentions of it. Filled in automatically.
+  formerName?: string;
+  // Optional <title> / meta description for the service page, when the default
+  // ("<title> in Ryde NSW | Ryde Car Detailing" and the generated description) would leave out the
+  // words people search for. Keep the title under ~60 characters and the description under ~160.
+  seoTitle?: string;
+  seoDescription?: string;
 };
 
 const raw: Omit<ServicePackage, "id">[] = [
   {
-    title: "Basic Exterior Wash",
+    title: "Ryde's Exterior Special",
     packageValue: "basic",
     serviceType: "Mobile car wash",
-    description: "Essential exterior care, finished to a premium standard.",
+    description: "A mobile exterior car wash, finished to a premium standard.",
+    // The name doesn't say "car wash", so the page title does.
+    seoTitle: "Mobile Car Wash in Ryde NSW | Ryde's Exterior Special",
     price: 150,
     duration: "45–90 minutes",
     bestFor: "Regular maintenance washes and cars that just need the outside refreshed.",
     features: [
       "Hand contact wash for a gentle, swirl-free clean",
       "Dirt, grime & brake-dust removal",
-      "Wheel & tyre cleanse",
+      "Clay bar treatment",
+      "Wheel, rim & tyre cleanse, including inside the wheel barrels",
       "Streak-free exterior windows",
+      "3 month ceramic sealant",
       "Quick-dry, spotless finish",
     ],
-    recommendedExtras: ["Clay Bar Treatment", "Headlight Restoration", "Exterior Plastics Restoration"],
+    recommendedExtras: ["Headlight Restoration", "Exterior Plastics Restoration", "Step 1 Paint Correction"],
     faqs: [
       {
-        q: "How long does a Basic Exterior Wash take?",
+        q: "How long does Ryde's Exterior Special take?",
         a: "Usually 45–90 minutes, depending on vehicle size and how dirty it is.",
       },
       {
         q: "Does it include the wheels and tyres?",
-        a: "Yes — a wheel and tyre cleanse is included in every Basic Exterior Wash.",
+        a: "Yes. The wheels, rims and tyres are cleaned, including inside the wheel barrels, as part of every Ryde's Exterior Special.",
       },
       {
         q: "Do I need to supply water or power?",
@@ -134,7 +151,9 @@ const raw: Omit<ServicePackage, "id">[] = [
     packageValue: "ceramic",
     serviceType: "Mobile car detailing",
     description: "Elite paint protection with a superior gloss finish.",
-    price: 699,
+    seoDescription:
+      "Mobile ceramic coating in Ryde NSW with 3, 5, 7 or 10 year protection options. Quoted per car and applied at your home or workplace in about half a day.",
+    price: null,
     duration: "Half a day",
     bestFor: "Owners who want long-term paint protection and a showroom-gloss finish that lasts.",
     features: [
@@ -142,7 +161,7 @@ const raw: Omit<ServicePackage, "id">[] = [
       "Deep, mirror-like gloss",
       "Protects against UV and harsh chemicals",
       "Water beads up and rolls off the paint",
-      "Multiple year protection options",
+      "3, 5, 7 or 10 year protection options",
     ],
     inclusionGroups: [
       {
@@ -155,29 +174,22 @@ const raw: Omit<ServicePackage, "id">[] = [
           "Deep, mirror-like gloss",
           "Protects against UV and harsh chemicals",
           "Water beads up and rolls off the paint",
-          "Multiple year protection options",
+          "3, 5, 7 or 10 year protection options",
         ],
       },
     ],
     recommendedExtras: ["Step 1 Paint Correction", "Step 2 Paint Correction", "Headlight Restoration"],
-    faqs: [
-      {
-        q: "How long does Ceramic Coating protection last?",
-        a: "There are multiple year options, depending on how long you want the coating to last. Get in touch and we will help you choose the right one for your car.",
-      },
-      {
-        q: "How long does the Ceramic Coating service take?",
-        a: "It's a half-day service, since it includes full paint decontamination and surface prep before coating.",
-      },
-      {
-        q: "Does ceramic coating make the car easier to keep clean?",
-        a: "Yes — the hydrophobic finish makes water and dirt bead off, so washes between details are quicker.",
-      },
-    ],
+    faqs: CERAMIC_FAQS,
   },
 ];
 
-export const SERVICES: ServicePackage[] = raw.map((s) => ({ id: slugify(s.title), ...s }));
+const withId = (s: Omit<ServicePackage, "id">): ServicePackage => ({
+  id: slugify(s.title),
+  formerName: LEGACY_SLUGS[s.title],
+  ...s,
+});
+
+export const SERVICES: ServicePackage[] = raw.map(withId);
 
 // Single-purpose restoration jobs. Shown in their own section on /services (same card as the
 // core packages above), and each has its own detail page and booking option.
@@ -214,7 +226,7 @@ const restorationRaw: Omit<ServicePackage, "id">[] = [
   },
 ];
 
-export const RESTORATION_SERVICES: ServicePackage[] = restorationRaw.map((s) => ({ id: slugify(s.title), ...s }));
+export const RESTORATION_SERVICES: ServicePackage[] = restorationRaw.map(withId);
 
 // Every service that has its own detail page.
 export const ALL_SERVICES: ServicePackage[] = [...SERVICES, ...RESTORATION_SERVICES];
@@ -225,3 +237,9 @@ export const ALL_SERVICES: ServicePackage[] = [...SERVICES, ...RESTORATION_SERVI
 // different files. Now there's one function to import instead.
 export const serviceSlug = (id: string) => id.replace(/^service-/, "");
 export const serviceHref = (id: string) => `/services/${serviceSlug(id)}`;
+
+/** "from $150", or "quoted per car" for services that have no fixed starting price. */
+export const priceText = (s: ServicePackage) => (s.price == null ? "quoted per car" : `from $${s.price}`);
+
+/** The service page's <title>. Used by the page itself and by the prerendered HTML, so they always match. */
+export const servicePageTitle = (s: ServicePackage) => s.seoTitle ?? `${s.title} in Ryde NSW | ${BUSINESS.name}`;

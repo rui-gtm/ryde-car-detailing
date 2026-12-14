@@ -38,7 +38,9 @@ const PageShell = ({
       <div className="min-h-screen flex flex-col">
         <JsonLd data={schema} />
         <Header heroOverlay={hero} />
-        <main className={`flex-1 ${hero ? "" : "pt-16 lg:pt-20"}`}>
+        {/* Clears the fixed top bar + header: about 113px on phones, 127px on tablets and 162px on desktop
+            (root font size is 14px). Change together with TopBar.tsx and Header.tsx. */}
+        <main className={`flex-1 ${hero ? "" : "pt-[8.25rem] md:pt-[9.5rem] lg:pt-[11.75rem]"}`}>
           {!hero && <Breadcrumbs items={breadcrumbs} />}
           {children}
         </main>

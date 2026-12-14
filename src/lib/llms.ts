@@ -11,7 +11,7 @@ import {
   RED_ZONE_OUTCALL_FEE,
   listText,
 } from "@/data/business";
-import { ALL_SERVICES, serviceHref } from "@/data/services";
+import { ALL_SERVICES, serviceHref, priceText } from "@/data/services";
 import { EXTRA_SERVICES } from "@/data/extraServices";
 import { FAQS } from "@/data/faqs";
 import { GUIDES, guideHref } from "@/data/guides";
@@ -41,7 +41,7 @@ export const buildLlmsTxt = () => {
     "## Services",
     "",
     ...ALL_SERVICES.map(
-      (s) => `- [${s.title}](${SITE_URL}${serviceHref(s.id)}): from $${s.price}, ${s.duration.toLowerCase()}. ${s.description}`,
+      (s) => `- [${s.title}](${SITE_URL}${serviceHref(s.id)}): ${priceText(s)}, ${s.duration.toLowerCase()}. ${s.description}`,
     ),
     "",
     `Add-on extras (quoted to suit the vehicle): ${extras.join(", ")}.`,
@@ -56,7 +56,6 @@ export const buildLlmsTxt = () => {
     "## Other pages",
     "",
     `- [All services and prices](${SITE_URL}/services)`,
-    `- [About](${SITE_URL}/about)`,
     `- [Terms & Conditions](${SITE_URL}/terms)`,
     `- [Google Maps listing](${BUSINESS.googleMapsUrl})`,
     "",

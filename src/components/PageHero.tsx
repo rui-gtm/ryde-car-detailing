@@ -23,7 +23,7 @@ const PageHero = ({
   return (
     <section className="relative overflow-hidden text-white">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_90%_at_85%_0%,hsl(var(--primary)/0.22),transparent_60%)]" />
-      <div className="container relative mx-auto px-4 lg:px-8 pb-16 pt-36 md:pb-20 md:pt-44">
+      <div className="container relative mx-auto px-4 lg:px-8 pb-16 pt-[11.75rem] md:pb-20 md:pt-56">
         {crumbs.length > 1 && (
           <div className="mb-8">
             <Breadcrumbs items={crumbs} onDark />
