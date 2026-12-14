@@ -157,10 +157,12 @@ const BookingForm = ({ defaultPackage, onSuccess, confirmChecklist, contactPhone
 
   const agreeToTerms = form.watch("agreeToTerms");
 
-  // Pre-select the package from ?package= once Book.tsx knows it (after
-  // mount), unless one is already chosen (e.g. restored from the draft).
+  // Pre-select the package from ?package= (once Book.tsx knows it, after mount) or from the page the form
+  // is on (the ceramic page). The page's package wins over one restored from the draft: the draft is shared
+  // by every form on the site, so it may hold a package chosen on another page. The customer can still
+  // change it afterwards.
   useEffect(() => {
-    if (defaultPackage && !form.getValues("package")) form.setValue("package", defaultPackage);
+    if (defaultPackage) form.setValue("package", defaultPackage);
   }, [defaultPackage, form]);
 
   useEffect(() => {

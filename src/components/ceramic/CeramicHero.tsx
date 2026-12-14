@@ -13,7 +13,7 @@ const CeramicHero = ({ packageValue }: { packageValue: string }) => (
   <section className="relative overflow-hidden text-white" aria-labelledby="ceramic-title">
     <img
       src={garagePhoto}
-      alt="White Porsche Macan with a deep gloss finish, reflecting the hexagon lights in a detailing garage"
+      alt="White Porsche Macan with a deep gloss finish, reflecting rows of hexagon lights"
       width={1200}
       height={1600}
       loading="eager"

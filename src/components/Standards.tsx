@@ -16,7 +16,7 @@ const Standards = () => (
   <section id="why-us" className="scroll-mt-24 py-16 text-white md:py-20">
     <div className="container mx-auto px-4 lg:px-8">
       <div className="grid gap-12 lg:grid-cols-[2fr_3fr] lg:gap-20">
-        <div className="lg:sticky lg:top-28 lg:self-start">
+        <div className="lg:sticky lg:top-[12.5rem] lg:self-start">
           <p className="mb-3 text-xs font-medium uppercase tracking-[0.25em] text-sky-300">Why us</p>
           <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">Detailing done properly, at your door</h2>
           <p className="mt-5 max-w-md text-lg leading-relaxed text-white/70">

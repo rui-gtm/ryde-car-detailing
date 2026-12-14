@@ -58,6 +58,9 @@ const Hero = () => {
       className="hero relative flex min-h-[100dvh] flex-col overflow-hidden text-white"
       style={{ ["--wipe" as string]: -14 }}
     >
+      {/* Every background layer sits in hero-backdrop, which fades out at the bottom so there is no seam
+          under the hero. Only the backdrop fades: the text and the quote form above it stay fully visible. */}
+      <div className="hero-backdrop pointer-events-none absolute inset-0" aria-hidden="true">
       {/* Layer 1: the photo under road film */}
       <div className="hero-photo absolute inset-0">
         <img
@@ -93,10 +96,10 @@ const Hero = () => {
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,hsl(var(--ink)/0.05)_0%,hsl(var(--ink)/0.6)_85%)]" />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_45%_at_50%_62%,hsl(var(--ink)/0.75),transparent)]" />
 
-      <div className="hero-glow pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-ink/85 via-ink/45 to-transparent" aria-hidden="true" />
       {/* Darker on the left, where the text sits */}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink/75 via-ink/35 to-ink/10 max-lg:hidden" aria-hidden="true" />
+      </div>
 
       <div className="container relative mx-auto grid flex-1 items-center gap-10 px-4 pb-16 pt-32 sm:pt-44 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-14 lg:px-8 lg:pb-20">
         {/* Left: the message */}
@@ -180,18 +183,8 @@ const Hero = () => {
           </div>
         </div>
 
-        {/* Right: the number, then the inquiry box. Same form, API and email as the /book page. */}
+        {/* Right: the inquiry box. Same form, API and email as the /book page. The number is in the header. */}
         <div className="flex flex-col gap-4">
-          <a
-            href={BUSINESS.phoneHref}
-            className="hero-fade inline-flex items-center gap-3 self-end rounded-full border border-white/25 bg-panel/80 px-6 py-3 text-xl font-semibold text-white backdrop-blur-md transition-colors hover:bg-white/10 sm:text-2xl"
-            style={delay("0.45s")}
-            aria-label={`Call ${BUSINESS.phoneDisplay}`}
-          >
-            <Phone className="h-5 w-5 text-sky-300 sm:h-6 sm:w-6" aria-hidden="true" />
-            {BUSINESS.phoneDisplay}
-          </a>
-
           <div
             id="booking"
             className="hero-fade scroll-mt-28 rounded-2xl border border-white/10 bg-panel/90 p-6 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)] backdrop-blur-md sm:p-8"

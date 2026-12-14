@@ -8,6 +8,7 @@ import SectionHeading from "@/components/SectionHeading";
 const ROWS: { label: string; included: boolean[] }[] = [
   { label: "Hand contact exterior wash", included: [true, true, true] },
   { label: "Wheel & tyre cleanse", included: [true, true, false] },
+  { label: "Clay bar treatment", included: [true, false, false] },
   { label: "3 month ceramic sealant", included: [true, true, false] },
   { label: "Streak-free windows", included: [true, true, false] },
   { label: "Full interior vacuum", included: [false, true, false] },

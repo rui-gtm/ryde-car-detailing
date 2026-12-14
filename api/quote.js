@@ -138,14 +138,11 @@ export default async function handler(req, res) {
     if (email && !isEmail(email)) errors.push('Invalid email');
     if (phone && !isPhone(phone)) errors.push('Invalid phone');
     if (!email && !phone) errors.push('Either email or phone is required');
-    if (body.address && !within(body.address, 200)) errors.push('Invalid address');
     if (body.vehicleType && !within(body.vehicleType, 50)) errors.push('Invalid vehicleType');
     if (body.package && !within(body.package, 50)) errors.push('Invalid package');
     if (body.carModel && !within(body.carModel, 50)) errors.push('Invalid carModel');
     if (body.year && !isYear(body.year)) errors.push('Invalid year');
     if (body.message && !within(body.message, 2000)) errors.push('Invalid message');
-    if (body.date && !within(body.date, 20)) errors.push('Invalid date');
-    if (body.time && !within(body.time, 10)) errors.push('Invalid time');
 
     if (errors.length) {
       res.setHeader('X-RateLimit-Limit', String(RATE_LIMIT_MAX));
@@ -161,10 +158,7 @@ export default async function handler(req, res) {
       package: body.package || 'Not specified',
       carModel: body.carModel || 'Not specified',
       year: body.year || 'Not specified',
-      date: body.date || 'Not specified',
-      time: body.time || 'Not specified',
-      message: body.message || 'No additional message',
-      address: body.address || 'Not provided'
+      message: body.message || 'No additional message'
     });
 
     res.setHeader('X-RateLimit-Limit', String(RATE_LIMIT_MAX));

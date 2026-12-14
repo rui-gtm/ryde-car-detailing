@@ -30,11 +30,16 @@ export type Guide = {
 // guide its own `published`/`updated` in `raw` below to override these.
 const FIRST_PUBLISHED = "2026-10-26";
 
+// The 2026-12-14 service changes (Ryde's Exterior Special rename, ceramic quoted per car) changed the
+// generated text of the guides that list services, so their `updated` date moves too.
+const SERVICES_CHANGED = "2026-12-14";
+
 const priceFor = (title: string) => SERVICES.find((s) => s.title === title)?.price;
 
 const raw: (Omit<Guide, "slug" | "published" | "updated"> & Partial<Pick<Guide, "published" | "updated">>)[] = [
   {
     title: "Car Wash vs Car Detailing: What's the Difference?",
+    updated: SERVICES_CHANGED,
     excerpt:
       "A car wash and a car detail solve different problems. Here's what each actually covers, and how to tell which one your car needs.",
     sections: [
@@ -64,6 +69,7 @@ const raw: (Omit<Guide, "slug" | "published" | "updated"> & Partial<Pick<Guide, 
   },
   {
     title: "How Much Does Car Detailing Cost in Ryde?",
+    updated: SERVICES_CHANGED,
     excerpt: `A breakdown of what determines car detailing prices in ${BUSINESS.address.addressLocality} NSW, and what's included at each price point.`,
     sections: [
       {
@@ -80,6 +86,7 @@ const raw: (Omit<Guide, "slug" | "published" | "updated"> & Partial<Pick<Guide, 
   },
   {
     title: "How Long Does Mobile Car Detailing Take?",
+    updated: SERVICES_CHANGED,
     excerpt: "Typical timeframes for each package, and what makes a job take longer than expected.",
     sections: [
       {

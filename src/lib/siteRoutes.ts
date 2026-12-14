@@ -7,7 +7,7 @@
 // (prerender.mjs and the sitemap generator import it via the compiled SSR
 // bundle — see src/entry-server.tsx).
 import { BUSINESS } from "@/data/business";
-import { ALL_SERVICES, serviceHref } from "@/data/services";
+import { ALL_SERVICES, serviceHref, servicePageTitle } from "@/data/services";
 import { SUBURBS } from "@/data/suburbs";
 import { GUIDES, guideHref } from "@/data/guides";
 
@@ -64,8 +64,10 @@ export const STATIC_ROUTES: SiteRoute[] = [
 
 export const SERVICE_ROUTES: SiteRoute[] = ALL_SERVICES.map((s) => ({
   path: serviceHref(s.id),
-  title: `${s.title} in Ryde NSW | ${BUSINESS.name}`,
-  description: `${s.description} ${s.price == null ? "Quoted per car" : `From $${s.price}`} (${s.duration.toLowerCase()}), done at your home or workplace across Ryde NSW.`,
+  title: servicePageTitle(s),
+  description:
+    s.seoDescription ??
+    `${s.description} ${s.price == null ? "Quoted per car" : `From $${s.price}`} (${s.duration.toLowerCase()}), done at your home or workplace across Ryde NSW.`,
 }));
 
 export const SUBURB_ROUTES: SiteRoute[] = SUBURBS.map((s) => ({

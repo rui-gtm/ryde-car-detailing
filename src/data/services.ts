@@ -6,6 +6,7 @@ import { slugify as slugifyBase } from "@/lib/slug";
 import type { Faq } from "@/data/faqs";
 import { EXTRA_SERVICES } from "@/data/extraServices";
 import { CERAMIC_FAQS } from "@/data/ceramicContent";
+import { BUSINESS } from "@/data/business";
 
 // The full detail used to be called "Premium Full Detail". It was renamed, but
 // the id — and therefore the URL (/services/premium-full-detail) and the
@@ -44,6 +45,14 @@ export type ServicePackage = {
   // Extra Services (src/data/extraServices.ts) commonly booked alongside this
   // package — shown next to the price card on the per-service detail page.
   recommendedExtras: (typeof EXTRA_SERVICES)[number]["label"][];
+  // The name this service used to have (from LEGACY_SLUGS), declared as the schema `alternateName` so
+  // search engines and AI assistants can match old mentions of it. Filled in automatically.
+  formerName?: string;
+  // Optional <title> / meta description for the service page, when the default
+  // ("<title> in Ryde NSW | Ryde Car Detailing" and the generated description) would leave out the
+  // words people search for. Keep the title under ~60 characters and the description under ~160.
+  seoTitle?: string;
+  seoDescription?: string;
 };
 
 const raw: Omit<ServicePackage, "id">[] = [
@@ -51,7 +60,9 @@ const raw: Omit<ServicePackage, "id">[] = [
     title: "Ryde's Exterior Special",
     packageValue: "basic",
     serviceType: "Mobile car wash",
-    description: "Essential exterior care, finished to a premium standard.",
+    description: "A mobile exterior car wash, finished to a premium standard.",
+    // The name doesn't say "car wash", so the page title does.
+    seoTitle: "Mobile Car Wash in Ryde NSW | Ryde's Exterior Special",
     price: 150,
     duration: "45–90 minutes",
     bestFor: "Regular maintenance washes and cars that just need the outside refreshed.",
@@ -140,6 +151,8 @@ const raw: Omit<ServicePackage, "id">[] = [
     packageValue: "ceramic",
     serviceType: "Mobile car detailing",
     description: "Elite paint protection with a superior gloss finish.",
+    seoDescription:
+      "Mobile ceramic coating in Ryde NSW with 3, 5, 7 or 10 year protection options. Quoted per car and applied at your home or workplace in about half a day.",
     price: null,
     duration: "Half a day",
     bestFor: "Owners who want long-term paint protection and a showroom-gloss finish that lasts.",
@@ -170,7 +183,13 @@ const raw: Omit<ServicePackage, "id">[] = [
   },
 ];
 
-export const SERVICES: ServicePackage[] = raw.map((s) => ({ id: slugify(s.title), ...s }));
+const withId = (s: Omit<ServicePackage, "id">): ServicePackage => ({
+  id: slugify(s.title),
+  formerName: LEGACY_SLUGS[s.title],
+  ...s,
+});
+
+export const SERVICES: ServicePackage[] = raw.map(withId);
 
 // Single-purpose restoration jobs. Shown in their own section on /services (same card as the
 // core packages above), and each has its own detail page and booking option.
@@ -207,7 +226,7 @@ const restorationRaw: Omit<ServicePackage, "id">[] = [
   },
 ];
 
-export const RESTORATION_SERVICES: ServicePackage[] = restorationRaw.map((s) => ({ id: slugify(s.title), ...s }));
+export const RESTORATION_SERVICES: ServicePackage[] = restorationRaw.map(withId);
 
 // Every service that has its own detail page.
 export const ALL_SERVICES: ServicePackage[] = [...SERVICES, ...RESTORATION_SERVICES];
@@ -221,3 +240,6 @@ export const serviceHref = (id: string) => `/services/${serviceSlug(id)}`;
 
 /** "from $150", or "quoted per car" for services that have no fixed starting price. */
 export const priceText = (s: ServicePackage) => (s.price == null ? "quoted per car" : `from $${s.price}`);
+
+/** The service page's <title>. Used by the page itself and by the prerendered HTML, so they always match. */
+export const servicePageTitle = (s: ServicePackage) => s.seoTitle ?? `${s.title} in Ryde NSW | ${BUSINESS.name}`;

@@ -7,7 +7,12 @@ export const SITE_URL = "https://www.rydecardetailing.com";
 
 export const BUSINESS = {
   name: "Ryde Car Detailing",
-  legalName: "Jared Olivier Yu trading as Ryde Car Detailing",
+  // The sole trader behind the business (and its only detailer). Shown in the footer and declared as the
+  // business's founder in the JSON-LD, so search engines and AI assistants can tell who does the work.
+  ownerName: "Jared Olivier Yu",
+  get legalName() {
+    return `${this.ownerName} trading as ${this.name}`;
+  },
   abn: "62 938 690 279",
   url: SITE_URL,
   description:
@@ -67,8 +72,8 @@ export const listText = (items: readonly string[]) =>
 // Google review summary shown in the Hero, Testimonial.tsx and the JSON-LD
 // aggregateRating. Update the rating and count here as reviews come in — this
 // used to also be hardcoded (and stale) in the unused GoogleRatingSection.tsx,
-// which is why the two disagreed. Last checked against Google: 2026-10-26.
+// which is why the two disagreed. Last checked against Google: 2026-12-14.
 export const GOOGLE_REVIEWS = {
-  rating: 5,
-  count: 70,
+  rating: 4.9,
+  count: 72,
 } as const;

@@ -34,14 +34,19 @@ ErrorDocument 404 /404.html
 
   # 2. /index.html -> /  and  /book/index.html -> /book  (no duplicate URLs).
   #    THE_REQUEST is what the browser asked for, so the internal rewrite in
-  #    rule 4 doesn't trigger this.
+  #    rule 5 doesn't trigger this.
   RewriteCond %{THE_REQUEST} \s/+(.*?)/?index\.html[\s?] [NC]
   RewriteRule ^ /%1 [R=301,L,NE]
 
   # 3. /book/ -> /book. The root "/" never matches (its path here is empty).
   RewriteRule ^(.+)/$ /$1 [R=301,L]
 
-  # 4. Serve /book from /book/index.html without changing the URL.
+  # 4. Pages that were removed: send them, and their link equity, to the homepage
+  #    with a permanent redirect instead of a 404. The /about page was removed
+  #    on 2026-12-14.
+  RewriteRule ^about$ / [R=301,L]
+
+  # 5. Serve /book from /book/index.html without changing the URL.
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteCond %{REQUEST_FILENAME}/index.html -f
   RewriteRule ^(.+)$ /$1/index.html [L]

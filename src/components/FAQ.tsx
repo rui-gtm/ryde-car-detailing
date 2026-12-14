@@ -33,7 +33,7 @@ const FAQ = ({
           <SectionHeading
             eyebrow="FAQ" title={title}
             description={description}
-            className="mb-0 lg:sticky lg:top-28 lg:self-start"
+            className="mb-0 lg:sticky lg:top-[12.5rem] lg:self-start"
           />
           <div className="divide-y divide-white/[0.06] border-b border-white/[0.06]">
             {faqs.map((item) => (

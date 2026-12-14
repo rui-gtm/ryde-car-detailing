@@ -41,7 +41,7 @@ const Book = () => {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
               {/* Left: Before You Confirm Your Booking */}
               <div className="order-2 lg:order-1 hidden md:block">
-                <div className="bg-transparent rounded-xl p-6 md:p-8 lg:sticky lg:top-28">
+                <div className="bg-transparent rounded-xl p-6 md:p-8 lg:sticky lg:top-[12.5rem]">
                   <h2 className="text-xl md:text-2xl font-bold text-foreground mb-2">
                     Before Confirming Your Booking
                   </h2>

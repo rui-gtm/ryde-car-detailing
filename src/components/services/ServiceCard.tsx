@@ -12,7 +12,7 @@ const PHOTOS: Record<string, { src: string; alt: string }> = {
   basic: { src: basicImage, alt: "BMW covered in thick foam during a hand wash" },
   premium: { src: fullImage, alt: "Freshly detailed Porsche Macan interior with cleaned seats and floor mats" },
   headlight: { src: headlightImage, alt: "Headlight before and after restoration: yellowed and cloudy above, clear below" },
-  ceramic: { src: ceramicImage, alt: "White Porsche Macan with a deep gloss finish in a detailing garage" },
+  ceramic: { src: ceramicImage, alt: "White Porsche Macan with a deep gloss finish under hexagon lights" },
 };
 
 export type ServiceCardVariant = "compact" | "detailed";

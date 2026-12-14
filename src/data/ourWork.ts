@@ -30,7 +30,7 @@ export const OUR_WORK: WorkPhoto[] = [
   { thumb: work3, full: work3Large, alt: "Dark BMW X7 with a deep gloss finish after a wash" },
   { thumb: work4, full: work4Large, alt: "Black Mercedes-Benz CLS 450 seen from behind on a wet driveway" },
   { thumb: work5, full: work5Large, alt: "Grey Mercedes-Benz GLE being washed on a driveway" },
-  { thumb: work6, full: work6Large, alt: "White Porsche Macan under hexagon lights in a detailing garage" },
+  { thumb: work6, full: work6Large, alt: "White Porsche Macan with a deep gloss finish under hexagon lights" },
   { thumb: work7, full: work7Large, alt: "Blue-green BMW 4 Series in an apartment car park" },
   { thumb: work8, full: work8Large, alt: "Black Audi parked on a leafy street" },
 ];

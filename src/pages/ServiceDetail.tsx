@@ -11,7 +11,7 @@ import Services from "@/components/Services";
 import HowItWorks from "@/components/HowItWorks";
 import { EXTRA_SERVICE_ICONS } from "@/components/services/ExtraServicesGrid";
 import { buildServicePageSchema } from "@/lib/schema";
-import { SERVICES, ALL_SERVICES, serviceSlug, serviceHref } from "@/data/services";
+import { SERVICES, ALL_SERVICES, serviceSlug, serviceHref, servicePageTitle } from "@/data/services";
 import { BUSINESS } from "@/data/business";
 import SectionHeading from "@/components/SectionHeading";
 import CeramicMedia from "@/components/CeramicMedia";
@@ -40,7 +40,7 @@ const ServiceDetail = () => {
   if (!service) return <NotFound />;
 
   const url = serviceHref(service.id);
-  const title = `${service.title} in Ryde NSW | ${BUSINESS.name}`;
+  const title = servicePageTitle(service);
   const breadcrumbs = [
     { name: "Home", url: "/" },
     { name: "Services", url: "/services" },

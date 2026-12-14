@@ -1,7 +1,7 @@
 import { useState, useEffect, type MouseEvent } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Menu, X, ChevronDown, ArrowUpRight, Instagram } from "lucide-react";
+import { Menu, X, ChevronDown, ArrowUpRight, Instagram, Phone } from "lucide-react";
 import logo from "@/assets/logo-new.webp";
 import { SERVICES, RESTORATION_SERVICES, serviceHref } from "@/data/services";
 import { BUSINESS } from "@/data/business";
@@ -137,6 +137,17 @@ const Header = ({ heroOverlay }: { heroOverlay?: boolean }) => {
             </nav>
 
             <div className="hidden items-center gap-3 lg:flex">
+              {/* Phone number as plain text, no border, so it reads as part of the nav. */}
+              <a
+                href={BUSINESS.phoneHref}
+                className={`mr-2 inline-flex items-center gap-2 whitespace-nowrap text-base font-semibold text-white transition-colors hover:text-white/80 xl:text-lg ${
+                  overHero ? "[text-shadow:0_1px_10px_rgba(0,0,0,0.85)]" : ""
+                }`}
+                aria-label={`Call ${BUSINESS.phoneDisplay}`}
+              >
+                <Phone className="h-5 w-5 text-sky-300" aria-hidden="true" />
+                {BUSINESS.phoneDisplay}
+              </a>
               {BUSINESS.instagramUrl && (
                 <a
                   href={BUSINESS.instagramUrl}

@@ -45,8 +45,16 @@
 }
 
 @layer base {
+  /* Room for the fixed top bar above the header when jumping to an anchor. Sections add their own
+     scroll-mt-24/28 for the header. On desktop the header is taller (big logo), so add more there.
+     The root font size is 14px, so 1rem = 14px. */
   html {
     scroll-padding-top: 2.75rem;
+  }
+  @media (min-width: 1024px) {
+    html {
+      scroll-padding-top: 5.75rem;
+    }
   }
 
   :root {

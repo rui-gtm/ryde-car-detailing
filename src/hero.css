@@ -143,12 +143,10 @@
   mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
 }
 
-/* The hero dissolves into the page backdrop at its bottom edge, so there is no hard seam under it. */
-.hero {
+/* The hero's background layers dissolve into the page backdrop at the bottom edge, so there is no hard
+   seam under it. Only the backdrop is masked: masking the whole .hero section also faded the quote form
+   (its submit button sits in the bottom 20% of the hero on phones). */
+.hero-backdrop {
   -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
-}
-
-.hero-glow {
-  background: none;
 }
