@@ -9,6 +9,7 @@ import Standards from "@/components/Standards";
 import ServiceArea from "@/components/ServiceArea";
 import Gallery from "@/components/Gallery";
 import OurWork from "@/components/OurWork";
+import FeaturedVideo from "@/components/FeaturedVideo";
 import Testimonial from "@/components/Testimonial";
 import CTA from "@/components/CTA";
 import Footer from "@/components/Footer";
@@ -51,6 +52,7 @@ const Index = () => {
           services={RESTORATION_SERVICES}
         />
         <OurWork />
+        <FeaturedVideo />
         <ServiceArea />
         <Testimonial />
         <Gallery />
