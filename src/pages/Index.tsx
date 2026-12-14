@@ -38,7 +38,7 @@ const Index = () => {
             1. What is it, where, and can I trust it at a glance?  Hero
             2. What can I book and what does it cost?              Services + add-ons
             3. Do you come to me, and is there a travel fee?       Service area (completes the price)
-            4. Is the work any good?                               Before/after, then reviews
+            4. Is the work any good?                               Our Work, reviews, then before/after
             5. Why you, and what's it like to book?                Why us, how it works
             6. Anything else I'm unsure about?                     FAQ
             7. (Researchers) I want to read more first             Guides
@@ -50,10 +50,10 @@ const Index = () => {
           sectionId="restoration"
           services={RESTORATION_SERVICES}
         />
-        <Gallery />
         <OurWork />
         <ServiceArea />
         <Testimonial />
+        <Gallery />
         <Standards />
         <FAQ tone="plain"/>
         <ExtraServices />
