@@ -18,6 +18,7 @@ export default {
       },
       colors: {
         ink: "hsl(var(--ink))",
+        panel: "hsl(var(--panel) / <alpha-value>)",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

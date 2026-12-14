@@ -41,7 +41,7 @@ const Areas = () => {
               <Link
                 key={suburb.slug}
                 to={`/areas/${suburb.slug}`}
-                className="group flex items-center gap-3 rounded-xl border border-border bg-white/[0.06] p-6 transition-colors hover:border-foreground/30"
+                className="group flex items-center gap-3 rounded-2xl border border-border bg-panel/90 p-6 transition-colors hover:border-foreground/30"
               >
                 <MapPin className="w-5 h-5 text-primary shrink-0" />
                 <span className="text-lg font-medium text-foreground">

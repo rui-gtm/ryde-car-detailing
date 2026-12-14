@@ -15,7 +15,9 @@ import { SERVICES, ALL_SERVICES, serviceSlug, serviceHref } from "@/data/service
 import { BUSINESS } from "@/data/business";
 import SectionHeading from "@/components/SectionHeading";
 import CeramicMedia from "@/components/CeramicMedia";
-import CeramicPricing from "@/components/CeramicPricing";
+import CeramicHero from "@/components/ceramic/CeramicHero";
+import { CeramicBenefits, CeramicProcess, CeramicGuide, CeramicAftercare } from "@/components/ceramic/CeramicSections";
+import CeramicOptions from "@/components/CeramicOptions";
 import foamPhoto from "@/assets/exterior-foam.webp";
 import headlightPhoto from "@/assets/headlight-before-after.webp";
 import interiorPhoto from "@/assets/interiorImage-4.webp";
@@ -56,17 +58,19 @@ const ServiceDetail = () => {
       breadcrumbs={breadcrumbs}
       hero={!isCeramic}
     >
-      {isCeramic ? (
-        // The ceramic page opens straight on the price; the heading is kept for screen readers and search.
-        <h1 className="sr-only">{service.title}</h1>
-      ) : (
-        <PageHero title={service.title} description={service.description} />
-      )}
+      {!isCeramic && <PageHero title={service.title} description={service.description} />}
 
       {isCeramic ? (
+        // The ceramic page is its own long-form page: hero with a quote form, the basics, the process,
+        // the options, the media, aftercare, then the shared FAQ and CTA below.
         <>
-          <CeramicPricing service={service} />
+          <CeramicHero packageValue={service.packageValue} />
+          <CeramicBenefits />
+          <CeramicProcess />
+          <CeramicOptions packageValue={service.packageValue} />
+          <CeramicGuide packageValue={service.packageValue} />
           <CeramicMedia />
+          <CeramicAftercare />
         </>
       ) : (
         <>
@@ -149,10 +153,10 @@ const ServiceDetail = () => {
           <div>
             <SectionHeading eyebrow="Pricing" title={`${service.title} Price`} />
             <div className="grid md:grid-cols-2 gap-6 items-stretch">
-              <Card className="h-full border-white/40 bg-white/10 text-white">
+              <Card className="h-full border-white/20 bg-[hsl(214_45%_13%/0.95)] text-white">
                 <CardContent className="p-8">
                   <p className="text-sm uppercase tracking-wider text-white/60">Starting from</p>
-                  <p className="mt-1 mb-3 text-6xl font-semibold tracking-tight">${service.price}</p>
+                  <p className="mt-1 mb-3 text-6xl font-semibold tracking-tight">{service.price == null ? "Quoted" : `$${service.price}`}</p>
                   <p className="text-base text-white/70 mb-8">
                     Final price depends on vehicle size and condition.
                   </p>
@@ -162,24 +166,42 @@ const ServiceDetail = () => {
                 </CardContent>
               </Card>
 
-              <Card className="h-full">
-                <CardHeader className="p-8 pb-4">
-                  <CardTitle className="text-xl">Often paired with</CardTitle>
-                </CardHeader>
-                <CardContent className="px-8 pb-8">
-                  <ul className="space-y-4">
-                    {service.recommendedExtras.map((extra) => {
-                      const Icon = EXTRA_SERVICE_ICONS[extra];
-                      return (
-                        <li key={extra} className="flex items-center gap-3">
-                          <Icon className="w-6 h-6 shrink-0 text-primary" />
-                          <span className="text-base font-medium text-foreground">{extra}</span>
+              {service.packageValue === "basic" ? (
+                <Card className="h-full">
+                  <CardHeader className="p-8 pb-4">
+                    <CardTitle className="text-xl">What's included</CardTitle>
+                  </CardHeader>
+                  <CardContent className="px-8 pb-8">
+                    <ul className="space-y-4">
+                      {service.features.map((feature) => (
+                        <li key={feature} className="flex items-start gap-3">
+                          <Check className="mt-1 h-5 w-5 shrink-0 text-white" />
+                          <span className="text-base text-foreground">{feature}</span>
                         </li>
-                      );
-                    })}
-                  </ul>
-                </CardContent>
-              </Card>
+                      ))}
+                    </ul>
+                  </CardContent>
+                </Card>
+              ) : (
+                <Card className="h-full">
+                  <CardHeader className="p-8 pb-4">
+                    <CardTitle className="text-xl">Often paired with</CardTitle>
+                  </CardHeader>
+                  <CardContent className="px-8 pb-8">
+                    <ul className="space-y-4">
+                      {service.recommendedExtras.map((extra) => {
+                        const Icon = EXTRA_SERVICE_ICONS[extra];
+                        return (
+                          <li key={extra} className="flex items-center gap-3">
+                            <Icon className="w-6 h-6 shrink-0 text-primary" />
+                            <span className="text-base font-medium text-foreground">{extra}</span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </CardContent>
+                </Card>
+              )}
             </div>
           </div>
         </div>
@@ -205,7 +227,7 @@ const ServiceDetail = () => {
         }
       />
 
-      <HowItWorks tone={hasInclusions ? "plain" : "muted"} />
+      {!isCeramic && <HowItWorks tone={hasInclusions ? "plain" : "muted"} />}
 
       <FAQ
         tone={hasInclusions ? "muted" : "plain"}
@@ -215,7 +237,8 @@ const ServiceDetail = () => {
       <CTA
         heading={`Ready to book your ${service.title}?`}
         bookHref={`/book?package=${service.packageValue}`}
-        bookLabel={`Book ${service.title} Today`}
+        bookLabel={isCeramic ? "Get a Ceramic Coating Quote" : `Book ${service.title} Today`}
+        description={isCeramic ? "Quoted per car, finished at your home or workplace. Send us your car's details and we'll confirm the price before you book." : undefined}
       />
     </PageShell>
   );

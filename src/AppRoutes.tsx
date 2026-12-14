@@ -1,9 +1,8 @@
-import { Route, Routes, useLocation } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import Index from "@/pages/Index";
 import Book from "@/pages/Book";
 import Terms from "@/pages/Terms";
-import About from "@/pages/About";
 import ServicesOverview from "@/pages/ServicesOverview";
 import ServiceDetail from "@/pages/ServiceDetail";
 import Areas from "@/pages/Areas";
@@ -58,7 +57,7 @@ const AppRoutes = () => {
         <Route path="/" element={<Index />} />
         <Route path="/book" element={<Book />} />
         <Route path="/terms" element={<Terms />} />
-        <Route path="/about" element={<About />} />
+        <Route path="/about" element={<Navigate to="/" replace />} />
         <Route path="/services" element={<ServicesOverview />} />
         <Route path="/services/:slug" element={<ServiceDetail />} />
         <Route path="/areas" element={<Areas />} />

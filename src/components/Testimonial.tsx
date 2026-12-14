@@ -37,7 +37,7 @@ const Testimonial = () => {
     <section id="reviews" className="py-16 md:py-20 bg-transparent scroll-mt-24">
       <div className="container mx-auto px-4 lg:px-8">
         {/* Summary banner */}
-        <div className="rounded-xl bg-white/[0.06] px-6 py-8 text-white md:px-10">
+        <div className="rounded-xl border border-border bg-panel/90 px-6 py-8 text-white md:px-10">
           <div className="flex flex-col items-center gap-6 md:flex-row md:justify-between">
             <div className="flex items-center gap-5">
               <GoogleG className="h-14 w-14" />
@@ -70,7 +70,7 @@ const Testimonial = () => {
           {googleReviews.map((review, i) => (
             <article
               key={review.name}
-              className={`mb-5 break-inside-avoid rounded-xl bg-white/[0.06] p-6 ${
+              className={`mb-5 break-inside-avoid rounded-xl border border-border bg-panel/90 p-6 ${
                 !showAll && i >= MOBILE_PREVIEW ? "hidden md:block" : ""
               }`}
             >

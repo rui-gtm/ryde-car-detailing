@@ -108,21 +108,6 @@ const formatEmailContent = (raw) => {
           </div>
 
           <div class="field">
-            <div class="field-label">Preferred Date:</div>
-            <div class="field-value">${data.date}</div>
-          </div>
-
-          <div class="field">
-            <div class="field-label">Preferred Time:</div>
-            <div class="field-value">${data.time}</div>
-          </div>
-
-          <div class="field">
-            <div class="field-label">Address:</div>
-            <div class="field-value">${data.address}</div>
-          </div>
-
-          <div class="field">
             <div class="field-label">Vehicle Type:</div>
             <div class="field-value">${data.vehicleType}</div>
           </div>
@@ -179,9 +164,6 @@ New Quote Request
 Name: ${data.name}
 Email: ${data.email}
 Phone: ${data.phone}
-Preferred Date: ${data.date}
-Preferred Time: ${data.time}
-Address: ${data.address}
 Vehicle Type: ${data.vehicleType}
 Car Model: ${data.carModel}
 Year: ${data.year}

@@ -6,11 +6,10 @@ import Services from "@/components/Services";
 import FAQ from "@/components/FAQ";
 import ExtraServices from "@/components/ExtraServices";
 import Standards from "@/components/Standards";
-import HowItWorks from "@/components/HowItWorks";
 import ServiceArea from "@/components/ServiceArea";
 import Gallery from "@/components/Gallery";
+import OurWork from "@/components/OurWork";
 import Testimonial from "@/components/Testimonial";
-import ReadingSection from "@/components/ReadingSection";
 import CTA from "@/components/CTA";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
@@ -39,26 +38,25 @@ const Index = () => {
             1. What is it, where, and can I trust it at a glance?  Hero
             2. What can I book and what does it cost?              Services + add-ons
             3. Do you come to me, and is there a travel fee?       Service area (completes the price)
-            4. Is the work any good?                               Before/after, then reviews
+            4. Is the work any good?                               Our Work, reviews, then before/after
             5. Why you, and what's it like to book?                Why us, how it works
             6. Anything else I'm unsure about?                     FAQ
             7. (Researchers) I want to read more first             Guides
             8. Ready.                                              Final call to action */}
         <Hero />
-        <Services fade />
+        <Services />
         <Services
           headless
           sectionId="restoration"
           services={RESTORATION_SERVICES}
         />
-        <ExtraServices />
+        <OurWork />
         <ServiceArea />
-        <Gallery />
         <Testimonial />
+        <Gallery />
         <Standards />
-        <HowItWorks tone="plain" />
-        <FAQ tone="plain" />
-        <ReadingSection />
+        <FAQ tone="plain"/>
+        <ExtraServices />
         <CTA />
       </main>
       <Footer />

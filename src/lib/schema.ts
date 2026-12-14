@@ -96,7 +96,8 @@ const localBusinessNode = () => ({
       name: s.title,
       description: s.description,
       priceCurrency: "AUD",
-      price: String(s.price),
+      // Quoted services (Ceramic Coating) have no fixed price to declare.
+      ...(s.price == null ? {} : { price: String(s.price) }),
       url: `${SITE_URL}${serviceHref(s.id)}`,
     })),
   },
@@ -114,7 +115,7 @@ const coreServiceNodes = () =>
     offers: {
       "@type": "Offer",
       priceCurrency: "AUD",
-      price: String(s.price),
+      ...(s.price == null ? {} : { price: String(s.price) }),
       url: `${SITE_URL}${serviceHref(s.id)}`,
     },
   }));
@@ -208,7 +209,7 @@ export const buildServicePageSchema = (service: ServicePackage, url: string, pag
       offers: {
         "@type": "Offer",
         priceCurrency: "AUD",
-        price: String(service.price),
+        ...(service.price == null ? {} : { price: String(service.price) }),
         url: `${SITE_URL}${url}`,
       },
     },

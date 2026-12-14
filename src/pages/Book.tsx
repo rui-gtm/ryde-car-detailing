@@ -7,36 +7,7 @@ import BookingForm from "@/components/BookingForm";
 import JsonLd from "@/components/JsonLd";
 import { buildPageSchema } from "@/lib/schema";
 import { BUSINESS } from "@/data/business";
-
-const checklist = [
-  {
-    title: "Vehicle Information",
-    description: "I have provided accurate information and recent photos of my vehicle (where requested).",
-  },
-  {
-    title: "Vehicle Access",
-    description: "My vehicle will be available at the agreed location and time.",
-  },
-  {
-    title: "Water, Power & Workspace",
-    description:
-      "Water, power and a safe, suitable work area will be available, unless alternative arrangements have been agreed in advance.",
-  },
-  {
-    title: "Valuables Removed",
-    description: "I have removed all valuables and personal belongings from the vehicle.",
-  },
-  {
-    title: "Pricing",
-    description:
-      "I understand the final price may be adjusted if the actual condition of my vehicle differs materially from the information or photographs provided.",
-  },
-  {
-    title: "Service Duration",
-    description:
-      "I understand the time required to complete the service will vary depending on the selected package and the condition of my vehicle.",
-  },
-];
+import { checklist } from "@/data/bookingChecklist";
 
 const Book = () => {
   const [searchParams] = useSearchParams();
@@ -57,7 +28,7 @@ const Book = () => {
     <div className="min-h-screen flex flex-col">
       <JsonLd data={buildPageSchema("/book", "Book Your Detail | Ryde Car Detailing")} />
       <Header heroOverlay={false} />
-      <main className="flex-1 pt-16 lg:pt-20">
+      <main className="flex-1 pt-36 lg:pt-44">
         <section className="py-12 md:py-16">
           <div className="container mx-auto px-4 lg:px-8">
             <div className="max-w-2xl mb-10 md:mb-14">
@@ -101,7 +72,7 @@ const Book = () => {
               </div>
 
               {/* Right: Booking Form */}
-              <div className="order-1 lg:order-2 bg-white/[0.06] rounded-xl p-6 md:p-8">
+              <div className="order-1 lg:order-2 bg-panel/90 rounded-xl p-6 md:p-8">
                 <BookingForm
                   defaultPackage={defaultPackage}
                   confirmChecklist={checklist}

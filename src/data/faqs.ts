@@ -18,7 +18,7 @@ export type Faq = {
 };
 
 const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
-const priceList = listText(ALL_SERVICES.map((s) => `${s.title} from $${s.price}`));
+const priceList = listText(ALL_SERVICES.filter((s) => s.price != null).map((s) => `${s.title} from $${s.price}`));
 const durationList = listText(ALL_SERVICES.map((s) => `${s.title} ${lowerFirst(s.duration)}`));
 
 export const FAQS: Faq[] = [
@@ -33,7 +33,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: "How much does a car detail cost?",
-    a: `Our starting prices are ${priceList}. The final price depends on the vehicle's size and condition, and any extra charge is agreed with you before work starts. A $${RED_ZONE_OUTCALL_FEE} outcall fee applies in the Red Zone.`,
+    a: `Our starting prices are ${priceList}. Ceramic coating is quoted per car, because the price depends on the paint and the protection option you choose. The final price depends on the vehicle's size and condition, and any extra charge is agreed with you before work starts. A $${RED_ZONE_OUTCALL_FEE} outcall fee applies in the Red Zone.`,
   },
   {
     q: "Is there a travel or outcall fee?",
